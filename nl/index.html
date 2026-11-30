@@ -110,6 +110,20 @@
   .w-hero-cta:hover { background: var(--wogo-cta-bg-hover); color: var(--wogo-cta-ink); transform: translateY(-2px); }
   .w-hero-trust { margin-top: 16px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.86); display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
   .w-hero-trust .w-star { color: var(--wogo-blush); }
+  /* Old-Wix hero line: thin italic under the headline/wordmark. The extra .w-hero in each
+     selector outranks the generic ".w-hero p" mobile rules further down. */
+  .w-hero .w-hero-tagline { display: block; font-size: clamp(18px, 1.9vw, 25px); font-weight: 300; font-style: italic; letter-spacing: 0.01em; line-height: 1.35; max-width: 40ch; text-wrap: balance; margin: 0 auto 12px; opacity: 1; text-shadow: 0 1px 14px rgba(0,0,0,0.55); }
+  .w-hero .w-hero-price { font-size: 14px; font-weight: 700; letter-spacing: 0.03em; color: var(--wogo-blush); line-height: 1.4; margin-bottom: 18px; opacity: 1; text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
+  /* W O G O wordmark (variants A/B): heavy, wide-tracked, inside the single <h1>. */
+  .w-hero h1.w-hero-title { max-width: none; letter-spacing: 0; line-height: 1; margin-bottom: 12px; display: flex; flex-direction: column; align-items: center; }
+  .w-hero .w-hero-wordmark { display: block; font-size: clamp(64px, 10.5vw, 148px); font-weight: 900; letter-spacing: 0.26em; margin-right: -0.26em; line-height: 1; text-shadow: 0 2px 24px rgba(0,0,0,0.45); }
+  .w-hero .w-hero-title .w-hero-tagline { margin: 18px auto 4px; }
+  .w-hero .w-hero-cities { margin-bottom: 22px; }
+  @media (max-width: 720px) {
+    .w-hero .w-hero-wordmark { font-size: min(72px, 17.5vw); letter-spacing: 0.22em; margin-right: -0.22em; }
+    .w-hero .w-hero-tagline { font-size: 17px; }
+    .w-hero .w-hero-price { font-size: 13.5px; }
+  }
   /* ===== WOGO V6 SECTION RHYTHM — identical on every page. Alternate light/dark; espresso is the recurring dark band ===== */
   .w-section { padding: 50px 0; background: var(--wogo-blush); }          /* LIGHT  · warm */
   .w-section.cream, .w-section.alt { background: var(--wogo-cream); }     /* LIGHT  · lightest */
@@ -651,10 +665,10 @@
   <template id="heroVideoTpl"><video class="w-hero-video" autoplay muted loop playsinline preload="metadata" poster="../hero-poster.webp"><source src="../hero.mp4" type="video/mp4"><source src="../hero.webm" type="video/webm"></video></template>
   <div class="w-hero-overlay"></div>
   <div class="w-hero-content wg-hero-anim">
-    <div class="w-hero-brand" data-i18n="hero_brand">De Cocktail Walk</div>
     <div class="w-hero-cities">Rotterdam · Delft · Groningen · Amsterdam · Utrecht</div>
-    <h1 data-i18n="hero_h1">Drie bars.<br>Drie cocktails.<br>Nul planning.</h1>
-    <p data-i18n="hero_p">Je perfecte avond uit is al gepland. <br class="w-br-m">Kom gewoon opdagen. <strong>Vanaf €29,95 per persoon.</strong></p>
+    <h1 class="w-hero-title"><span class="w-hero-wordmark">WOGO</span>
+      <span class="w-hero-tagline" data-i18n="hero_tag">Self-guided cocktailtour naar de beste bars.</span></h1>
+    <p class="w-hero-price" data-i18n="hero_price">Vanaf €29,95 per persoon</p>
     <div class="w-hero-trust" style="margin-top:0;margin-bottom:18px;"><span data-i18n="t_google"><span class="w-star">★</span> 4,4 op Google</span><span>·</span><span data-i18n="t_trustpilot"><span class="w-star">★</span> 4,2 op Trustpilot</span><span class="w-trust-hide-m">·</span><span class="w-trust-hide-m" data-i18n="t_guests">100.000+ gasten</span><span>·</span><span data-i18n="t_partner">Partner van Gemeente Rotterdam</span></div>
     <a href="#cities" class="w-hero-cta w-scroll" data-i18n="hero_cta">Boek je walk →</a>
   </div>
@@ -1176,7 +1190,9 @@
   var NL = {
     hero_brand: "De Cocktail Walk",
     hero_h1: "Drie bars.<br>Drie cocktails.<br>Nul planning.",
-    hero_p: "Je perfecte avond uit is al gepland. <br class=\"w-br-m\">Kom gewoon opdagen. <strong>Vanaf €29,95 per persoon.</strong>",
+    hero_p: "Self-guided cocktailtour naar de beste bars. <br class=\"w-br-m\"><strong>Vanaf €29,95 per persoon.</strong>",
+    hero_tag: "Self-guided cocktailtour naar de beste bars.",
+    hero_price: "Vanaf €29,95 per persoon",
     hero_cta: "Boek je walk →",
     t_google: "<span class=\"w-star\">★</span> 4,4 op Google",
     t_trustpilot: "<span class=\"w-star\">★</span> 4,2 op Trustpilot",

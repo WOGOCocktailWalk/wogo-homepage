@@ -1,6 +1,7 @@
 {
   "_about": "Dutch for texts that have NO entry in a page's own dictionary: page titles, descriptions for Google and social media, picture descriptions (alt), screen-reader labels and structured data. Body text is NOT here; it lives in each page (var NL = {...}). Left side = the English exactly as it stands in the page, right side = the Dutch. 'same' = texts that are identical in Dutch (names). If you change one of these English texts in a page, tools/build-nl.js stops and asks for the new Dutch line here.",
   "translate": {
+    "Black Friday Weekend: 15% off every Cocktail Walk with code FRIDAY27, 27 to 29 November. View routes.": "Black Friday Weekend: 15% korting op elke Cocktail Walk met code FRIDAY27, 27 t/m 29 november. Bekijk routes.",
     "Skip to content": "Ga naar de inhoud",
     "Primary": "Hoofdmenu",
     "WOGO — back to top": "WOGO — terug naar boven",
