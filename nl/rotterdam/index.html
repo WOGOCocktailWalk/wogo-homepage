@@ -46,13 +46,13 @@
 <meta property="og:url" content="https://www.wogococktailwalk.com/nl/rotterdam/">
 <!-- og:image must be an absolute URL — points at this page's self-hosted hero
      on the production domain (update only if the domain ever changes). -->
-<meta property="og:image" content="https://www.wogococktailwalk.com/rotterdam/rotterdam-hero.jpg">
+<meta property="og:image" content="https://www.wogococktailwalk.com/rotterdam/route-3-premium/skybar-cocktails-city-view.jpg">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rotterdam Cocktail Walk · 3 bars, 3 cocktails, 1 avond">
 <meta name="twitter:description" content="3 zorgvuldig gekozen Rotterdamse bars, 3 cocktails, plekken gereserveerd. 3 routes vanaf €29,95 per persoon.">
-<meta name="twitter:image" content="https://www.wogococktailwalk.com/rotterdam/rotterdam-hero.jpg">
+<meta name="twitter:image" content="https://www.wogococktailwalk.com/rotterdam/route-3-premium/skybar-cocktails-city-view.jpg">
 <!-- CITY-EDIT: structured data — city hubs use TouristAttraction (areaServed = this city)
      + BreadcrumbList (Home > City). Never LocalBusiness (WOGO isn't a fixed venue). -->
 <script type="application/ld+json">
@@ -62,7 +62,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.wogococktailwalk.com/nl/"},{"@type":"ListItem","position":2,"name":"Rotterdam","item":"https://www.wogococktailwalk.com/nl/rotterdam/"}]}
 </script>
 <!-- Static hero (no video on city hubs): preload the self-hosted photo so it paints fast. -->
-<link rel="preload" as="image" fetchpriority="high" href="../../rotterdam/rotterdam-hero.jpg">
+<link rel="preload" as="image" fetchpriority="high" href="../../rotterdam/route-3-premium/skybar-cocktails-city-view.jpg">
 <style>
   /* Accessibility: skip-to-content link (shared, keep IDENTICAL across pages) */
   .w-skip{position:fixed;top:8px;left:-9999px;z-index:100000;background:#3f2b21;color:#fffaf6;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28);}
@@ -403,6 +403,170 @@
     .w-hero-cta::after { display: none; }
   }
 </style>
+<!-- ===== WOGO CITY PAGE v1 (owner-approved Delft design, Dec 2026) — identical on every
+     city page; keep IDENTICAL. Everything is scoped under .wc so the shared nav/footer are
+     untouched. Per-page colours come from CSS variables on the .wc wrapper:
+       --acc-text  city name on the dark hero (a light tint of the accent, AA on dark)
+       --acc-g1/g2/g3  hero BOOK NOW gradient   --acc-ink  text on accent
+       --acc-badge  round badge background      --acc-glow  button shadow colour
+     Fonts are self-hosted in /assets/fonts (no request to Google). ===== -->
+<style>
+  @font-face{font-family:'WC Playfair';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/playfair-display-400-latin.woff2') format('woff2')}
+  @font-face{font-family:'WC Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/poppins-500-latin.woff2') format('woff2')}
+  @font-face{font-family:'WC Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/poppins-600-latin.woff2') format('woff2')}
+  @font-face{font-family:'WC Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/poppins-700-latin.woff2') format('woff2')}
+  @font-face{font-family:'WC Poppins';font-style:normal;font-weight:800;font-display:swap;src:url('/assets/fonts/poppins-800-latin.woff2') format('woff2')}
+  @font-face{font-family:'WC Poppins';font-style:normal;font-weight:900;font-display:swap;src:url('/assets/fonts/poppins-900-latin.woff2') format('woff2')}
+  @font-face{font-family:'WC Inter';font-style:normal;font-weight:300 500;font-display:swap;src:url('/assets/fonts/inter-latin-var.woff2') format('woff2')}
+  .wc{--ink:#201611;--espresso:#3f2b21;--brown:#643e2b;--blush:#ffe5d9;--salmon:#ffaa81;
+    --wc-head:'WC Poppins','Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    --wc-serif:'WC Playfair','Playfair Display',Georgia,'Times New Roman',serif;
+    --wc-body:'WC Inter','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    background:var(--ink);color:var(--blush);font:300 17px/1.85 var(--wc-body);overflow:hidden}
+  @supports (overflow-x:clip){.wc{overflow:visible;overflow-x:clip}}
+  .wc *,.wc *:before,.wc *:after{box-sizing:border-box}
+  .wc :where(h1,h2,h3,p,ul,ol,li,figure){margin:0;padding:0}
+  .wc :where(img){display:block;max-width:100%}
+  .wc em{font-style:normal;color:var(--salmon)}
+
+  /* ---- buttons (every class name contains "btn": dark-section link colours skip it) ---- */
+  .wc .wc-btn{position:relative;overflow:hidden;isolation:isolate;z-index:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    width:auto;max-width:none;min-height:48px;flex:none;text-align:center;
+    font:800 15px/1 var(--wc-head);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+    padding:20px 46px;border-radius:999px;color:var(--ink);
+    background:linear-gradient(135deg,#ffc09c 0%,#ff9a66 55%,#ff8146 100%);background-size:160% 100%;background-position:0% 0;
+    box-shadow:0 10px 28px rgba(255,129,70,.42),inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .18s ease,box-shadow .25s ease,background-position .35s ease}
+  .wc .wc-btn:after{content:'›';position:static;display:inline;width:auto;height:auto;background:none;font-size:22px;line-height:0;margin-top:-2px;transition:transform .25s ease}
+  .wc .wc-btn:hover{color:var(--ink);transform:translateY(-2px);background-position:100% 0;box-shadow:0 16px 38px rgba(255,129,70,.6),inset 0 1px 0 rgba(255,255,255,.45)}
+  .wc .wc-btn:hover:after{transform:translateX(5px)}
+  .wc .wc-btn:active{transform:translateY(0) scale(.97);box-shadow:0 4px 12px rgba(255,129,70,.4),inset 0 2px 6px rgba(0,0,0,.18);transition-duration:.08s}
+  .wc .wc-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  /* hero BOOK NOW in the page accent */
+  .wc .wc-btn-acc{color:var(--acc-ink);background:linear-gradient(135deg,var(--acc-g1) 0%,var(--acc-g2) 55%,var(--acc-g3) 100%);background-size:160% 100%;
+    box-shadow:0 10px 28px var(--acc-glow),inset 0 1px 0 rgba(255,255,255,.28)}
+  .wc .wc-btn-acc:hover{color:var(--acc-ink);box-shadow:0 16px 38px var(--acc-glow),inset 0 1px 0 rgba(255,255,255,.28)}
+  .wc .wc-btn-acc:active{box-shadow:0 4px 12px var(--acc-glow),inset 0 2px 6px rgba(0,0,0,.25)}
+  /* phones have no hover: a soft shine sweeps across the hero button every few seconds */
+  .wc .wc-btn-acc:before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:-60%;width:45%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);animation:wc-shine 4.5s ease-in-out 1.2s infinite}
+  @keyframes wc-shine{0%{left:-60%}22%{left:130%}100%{left:130%}}
+  /* groups: outline button */
+  .wc .wc-btn-outline{background:transparent;color:var(--salmon);border:2px solid var(--salmon);box-shadow:none;margin-top:10px}
+  .wc .wc-btn-outline:hover{background:rgba(255,170,129,.1);color:var(--salmon);box-shadow:none}
+  .wc .wc-btn-outline:active{box-shadow:none}
+
+  /* ---- hero on the city photo ---- */
+  .wc-hero{position:relative;min-height:880px;background:#000;display:flex;flex-direction:column;align-items:center;text-align:center;padding:170px 24px 0}
+  .wc-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-pos,center 60%)}
+  .wc-hero:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(32,22,17,.82) 0%,rgba(32,22,17,.45) 45%,rgba(32,22,17,.85) 100%)}
+  .wc-hero > *:not(.wc-hero-img){position:relative;z-index:2}
+  .wc h1.wc-h1{display:flex;flex-direction:column;align-items:center;margin:0 0 38px}
+  .wc-city{font:800 30px/1 var(--wc-head);letter-spacing:.45em;margin-right:-.45em;text-transform:uppercase;color:var(--acc-text)}
+  .wc-big{font:400 clamp(44px,7vw,92px)/1.05 var(--wc-serif);letter-spacing:.14em;margin:18px -.14em 0 0;text-transform:uppercase;color:#fff}
+  .wc-tag{font:700 15px/1.3 var(--wc-head);letter-spacing:.3em;margin:16px -.3em 0 0;text-transform:uppercase;color:rgba(255,229,217,.9)}
+  .wc-stars{margin-top:26px;font:600 14px/1.5 var(--wc-head);letter-spacing:.06em;color:rgba(255,229,217,.85)}
+  .wc-tickets{position:absolute !important;left:max(24px,calc(50% - 520px));bottom:-90px;width:380px;background:var(--blush);color:var(--espresso);border-radius:22px;padding:30px 32px 28px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .wc-tickets-h{font:900 21px/1 var(--wc-head);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:0 0 16px}
+  .wc-tickets-h:after{content:':'}
+  .wc-tickets li{list-style:none;font:800 22px/1.75 var(--wc-head);color:var(--ink);display:flex;gap:14px;align-items:center}
+  .wc-tickets li span:first-child{font-size:22px;width:30px;text-align:center;flex:none}
+  .wc-price{margin-top:16px;padding-top:16px;border-top:1px solid rgba(100,62,43,.2);font:500 15px/1.5 var(--wc-head);color:var(--brown)}
+  .wc-price b{font:900 26px var(--wc-head);color:var(--ink);margin-right:6px}
+  .wc-badge{position:absolute;right:-34px;top:-44px;width:132px;height:132px;border-radius:50%;background:var(--acc-badge);color:var(--acc-ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;
+    font:900 19px/1.1 var(--wc-head);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-8deg);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  .wc-badge small{font:700 11px/1.3 var(--wc-head);letter-spacing:.12em;margin-top:6px}
+
+  /* ---- story ---- */
+  .wc-story{display:grid;grid-template-columns:1.05fr .95fr;max-width:1180px;margin:0 auto;padding:190px 48px 90px;gap:70px;align-items:start}
+  .wc h2{font:900 clamp(28px,3.2vw,40px)/1.18 var(--wc-head);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:26px}
+  .wc-story p{margin-bottom:22px;color:rgba(255,229,217,.88)}
+  .wc-peek{border-left:3px solid var(--salmon);padding:4px 0 4px 20px;margin:30px 0}
+  .wc-peek-h{display:block;font:800 15px/1.5 var(--wc-head);letter-spacing:.1em;text-transform:uppercase;color:var(--salmon);margin-bottom:6px}
+  .wc-story .wc-peek p{margin:0}
+  .wc-story-img{position:sticky;top:90px}
+  .wc-story-img img{border-radius:24px;height:640px;width:100%;object-fit:cover;object-position:var(--story-pos,center)}
+
+  /* ---- how it works: dashed route timeline ---- */
+  .wc-route{background:var(--espresso);padding:90px 24px}
+  .wc-route h2{text-align:center;margin-bottom:8px}
+  .wc-route-sub{text-align:center;color:rgba(255,229,217,.7);font:500 15px/1.5 var(--wc-head);margin-bottom:40px}
+  .wc-stops{list-style:none;max-width:560px;margin:0 auto;position:relative}
+  .wc-stops:before{content:'';position:absolute;left:23px;top:24px;bottom:24px;border-left:2px dashed rgba(255,170,129,.55)}
+  .wc-stops li{display:flex;gap:18px;align-items:flex-start;position:relative;padding-bottom:28px;list-style:none}
+  .wc-stops li:last-child{padding-bottom:0}
+  .wc-dot{flex:0 0 48px;height:48px;border-radius:50%;background:var(--salmon);color:var(--ink);display:flex;align-items:center;justify-content:center;font:900 19px var(--wc-head);box-shadow:0 0 0 6px var(--espresso)}
+  .wc-stop-h{display:block;font:800 16px/1.4 var(--wc-head);letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:2px 0 4px}
+  .wc-stop-p{display:block;font-size:15.5px;line-height:1.65;color:rgba(255,229,217,.85)}
+  .wc-note{max-width:560px;margin:30px auto 0;text-align:center;font:500 14px/1.6 var(--wc-head);color:rgba(255,229,217,.75)}
+  .wc-enjoy{max-width:560px;margin:46px auto 0;text-align:center;border-top:1px solid rgba(255,229,217,.14);padding-top:40px}
+  .wc-enjoy h3{font:900 24px/1.25 var(--wc-head);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+  .wc-enjoy p{color:rgba(255,229,217,.85);margin-bottom:26px;font-size:16px}
+
+  /* ---- groups ---- */
+  .wc-group{display:grid;grid-template-columns:1.1fr .9fr;background:#120c09;align-items:center}
+  .wc-group img{height:560px;width:100%;object-fit:cover}
+  .wc-group-txt{padding:60px 70px}
+  .wc-group p{color:rgba(255,229,217,.86);margin-bottom:20px}
+
+  /* ---- Rotterdam overview: route cards ---- */
+  .wc-hero-hub{min-height:640px;padding-bottom:110px;justify-content:center}
+  .wc-routes{max-width:1180px;margin:0 auto;padding:100px 24px 90px}
+  .wc-routes h2{text-align:center;margin-bottom:8px}
+  .wc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+  .wc-card{background:var(--espresso);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,229,217,.1)}
+  .wc-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  .wc-card-body{padding:26px 26px 30px;display:flex;flex-direction:column;flex:1}
+  .wc-card h3{font:900 21px/1.25 var(--wc-head);letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+  .wc-card-row{font:500 15px/1.6 var(--wc-head);color:rgba(255,229,217,.85)}
+  .wc-card-price{font:500 15px/1.5 var(--wc-head);color:rgba(255,229,217,.75);margin:14px 0 22px}
+  .wc-card-price b{font:900 24px var(--wc-head);color:#fff;margin-right:6px}
+  .wc-card .wc-btn{margin-top:auto;align-self:flex-start;padding:17px 30px;font-size:13.5px}
+  .wc-cards-note{text-align:center;font:500 14px/1.6 var(--wc-head);color:rgba(255,229,217,.7);margin-top:28px}
+
+  @media (max-width:820px){
+    .wc-hero{min-height:600px;padding-top:96px}
+    .wc-city{font-size:22px}
+    .wc-tag{font-size:12.5px;margin-top:12px}
+    .wc-tickets{left:20px;right:20px;width:auto;bottom:-120px;padding:20px 22px}
+    .wc-tickets-h{margin-bottom:8px}
+    .wc-tickets li{font-size:17px;line-height:1.6}
+    .wc-price{margin-top:10px;padding-top:10px}
+    .wc-badge{width:86px;height:86px;right:-6px;top:-22px;font-size:13px;padding:6px}
+    .wc-badge small{font-size:9px;letter-spacing:.08em;margin-top:3px}
+    .wc-story{grid-template-columns:1fr;padding:170px 22px 60px;gap:30px}
+    .wc-story-img{position:relative;top:0}.wc-story-img img{height:380px}
+    .wc-route{padding:70px 22px}
+    .wc-group{grid-template-columns:1fr}.wc-group img{height:320px}.wc-group-txt{padding:40px 22px}
+    .wc .wc-btn{padding:18px 34px;font-size:13.5px}
+    .wc-hero-hub{min-height:560px;padding-bottom:80px}
+    .wc-routes{padding:70px 22px}
+    .wc-cards{grid-template-columns:1fr;gap:22px;margin-top:30px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .wc .wc-btn-acc:before{animation:none;display:none}
+    .wc .wc-btn,.wc .wc-btn:after{transition:none}
+  }
+
+  /* Rotterdam overview route cards (1 Dec 2026): mini version of each route page */
+  .wc-rcard-hero{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;text-decoration:none}
+  .wc-rcard-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+  .wc-rcard-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,22,17,.72) 0%,rgba(32,22,17,.15) 45%,rgba(32,22,17,.55) 100%)}
+  .wc-rcard-title{position:absolute;z-index:1;top:26px;left:0;right:0;text-align:center;display:flex;flex-direction:column;gap:8px}
+  .wc-rcard-city{font:800 15px/1 var(--wc-head);letter-spacing:.42em;text-transform:uppercase;color:var(--acc-text);margin-right:-.42em}
+  .wc-rcard-big{font:400 34px/1.05 var(--wc-serif,'Playfair Display',serif);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+  .wc-rcard-badge{position:absolute;z-index:1;right:16px;bottom:16px;width:84px;height:84px;border-radius:50%;background:var(--acc-badge);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font:900 12px/1.15 var(--wc-head);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-8deg);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .wc-rcard-desc{font:400 15.5px/1.65 var(--wc-body,inherit);color:rgba(255,229,217,.88);margin:0 0 14px}
+  .wc-rcard-list{list-style:none;margin:0 0 4px;padding:0}
+  .wc-rcard-list li{font:600 14.5px/1.55 var(--wc-head);color:rgba(255,229,217,.9);padding:5px 0;border-bottom:1px solid rgba(255,229,217,.08)}
+  .wc-rcard-list li:last-child{border-bottom:0}
+  .wc-rcard-btns{margin-top:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .wc-rcard .wc-btn{margin-top:0}
+  .wc-rcard-link{font:700 13px var(--wc-head);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:underline;text-underline-offset:5px;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
+
+</style>
+<!-- ===== /WOGO CITY PAGE v1 styles ===== -->
 </head>
 <body>
 <!-- Cloudflare: keep the contact email readable in the page source (no "[email protected]"). This pair switches its email scrambling off from here to the closing mark at the very end of the page. Keep both marks exactly as written. -->
@@ -474,55 +638,87 @@
 <main id="wMain" tabindex="-1">
 
 <!-- ============================================================
-     SECTION: HERO — CITY-EDIT
-     Static self-hosted photo (no autoplay video on city hubs).
-     H1 matches the running Meta-ad message for this city.
-     Lean per V5/V7: eyebrow + H1 + one subline + one CTA, nothing else.
+     WOGO CITY PAGE v1 — Rotterdam overview in the owner-approved city-page style:
+     hero · three route cards (#routes — the nav CTA scrolls here) · group inquiries.
+     Styles: the "WOGO CITY PAGE v1" block in <head>.
      ============================================================ -->
-<section class="w-hero">
-  <img class="w-hero-video" src="../../rotterdam/rotterdam-hero.jpg" alt="Cocktails in een Rotterdamse bar tijdens de WOGO cocktail walk" fetchpriority="high" decoding="async" width="1600" height="900">
-  <div class="w-hero-overlay"></div>
-  <div class="w-hero-content wg-hero-anim">
-    <div class="w-hero-cities" data-i18n="hero_cities">Rotterdam · Centrum</div>
-    <h1 data-i18n="hero_h1">Rotterdam Cocktail Walk</h1>
-    <p class="w-hero-sub" data-i18n="hero_sub">Drie bars. Drie cocktails. Eén onvergetelijke avond.</p>
-    <a href="#routes" class="w-hero-cta w-scroll" data-i18n="hero_cta">Kies je route</a>
+<div class="wc" style="--acc-text:#ffaa81;--acc-g1:#ffb998;--acc-g2:#ffaa81;--acc-g3:#f2905c;--acc-ink:#201611;--acc-badge:#ffaa81;--acc-glow:rgba(255,170,129,.45);--hero-pos:center 45%">
+
+<section class="wc-hero wc-hero-hub">
+  <img class="wc-hero-img" src="../../rotterdam/route-3-premium/skybar-cocktails-city-view.jpg" alt="Cocktails bij het raam van een skybar met uitzicht op de Erasmusbrug in Rotterdam" width="1600" height="1064" fetchpriority="high" decoding="async">
+  <h1 class="wc-h1"><span class="wc-city" data-i18n="wc_city">Rotterdam</span> <span class="wc-big" data-i18n="wc_big">Cocktail Walk</span> <span class="wc-tag" data-i18n="wc_tag">Drie routes</span></h1>
+  <a class="wc-btn wc-btn-acc w-scroll" href="#routes" data-i18n="wc_hub_btn">Kies je route</a>
+  <p class="wc-stars" data-i18n="ticket_trust">★ 4,4 op Google · 4,2 op Trustpilot · 100.000+ gasten</p>
+</section>
+
+<section class="wc-routes" id="routes" aria-labelledby="wcRoutesH">
+  <h2 id="wcRoutesH" data-i18n="wc_routes_h2">Drie routes, <em>één stad</em></h2>
+  <p class="wc-route-sub" data-i18n="wc_routes_sub">Kies de avond die bij je past. Elke route: drie bars, drie cocktails en bij elke stop een gereserveerde plek.</p>
+  <div class="wc-cards wg-stagger">
+    <article class="wc-card wc-rcard" style="--acc-text:#ff4040;--acc-g1:#ff6262;--acc-g2:#ff4040;--acc-g3:#f23d3d;--acc-ink:#201611;--acc-badge:#ff4040;--acc-glow:rgba(255,64,64,.45)">
+      <a class="wc-rcard-hero" href="route-1/" aria-label="Rotterdam Route 1">
+        <img src="../../rotterdam/route-1/raspberry-cocktail-closeup.jpg" alt="Een frambozencocktail op Rotterdam Route 1" width="800" height="1000" loading="lazy" decoding="async">
+        <span class="wc-rcard-title"><span class="wc-rcard-city" data-i18n="wc_rc1_name">Route 1</span><span class="wc-rcard-big" data-i18n="wc_rc1_tag">Lokale favorieten</span></span>
+        <span class="wc-rcard-badge" data-i18n="wc_rc1_badge">Lokale favoriet</span>
+      </a>
+      <div class="wc-card-body">
+        <p class="wc-rcard-desc" data-i18n="wc_rc1_desc">Begin bij een nieuwe hotspot in Witte de With en ontdek drie lokale favorieten van Rotterdam in één onvergetelijke avond.</p>
+        <ul class="wc-rcard-list"><li data-i18n="wc_rc1_li0">🍸 3 cocktails, één bij elke bar</li><li data-i18n="wc_rc1_li1">🥂 3 bars, je plekken gereserveerd</li><li data-i18n="wc_rc1_li2">📅 vr–za · start 17.00</li><li data-i18n="wc_rc1_li3">⏱️ 3–4 uur, in je eigen tempo</li></ul>
+        <p class="wc-card-price"><b>€29,95</b><span data-i18n="per_person">per persoon</span></p>
+        <div class="wc-rcard-btns">
+          <a class="wc-btn wc-btn-acc w-navlink" href="route-1/book/" data-i18n="wc_rc_book">Boek nu</a>
+          <a class="wc-rcard-link w-navlink" href="route-1/" data-i18n="wc_card_btn">Bekijk route</a>
+        </div>
+      </div>
+    </article>
+    <article class="wc-card wc-rcard" style="--acc-text:#d26773;--acc-g1:#c94856;--acc-g2:#bd2031;--acc-g3:#9f1b29;--acc-ink:#ffffff;--acc-badge:#bd2031;--acc-glow:rgba(189,32,49,.5)">
+      <a class="wc-rcard-hero" href="route-2/" aria-label="Rotterdam Route 2">
+        <img src="../../rotterdam/route-2/bartender-floral-coupes.jpg" alt="Een bartender schenkt cocktails in coupes met bloemen op Rotterdam Route 2" width="800" height="1000" loading="lazy" decoding="async">
+        <span class="wc-rcard-title"><span class="wc-rcard-city" data-i18n="wc_rc2_name">Route 2</span><span class="wc-rcard-big" data-i18n="wc_rc2_tag">Verborgen parels</span></span>
+        <span class="wc-rcard-badge" data-i18n="wc_rc2_badge">Bestseller</span>
+      </a>
+      <div class="wc-card-body">
+        <p class="wc-rcard-desc" data-i18n="wc_rc2_desc">Onze meest geboekte route: van een hotspot voor creatieve shots tot een stijlvolle bar waar klassiekers en moderne creaties samenkomen.</p>
+        <ul class="wc-rcard-list"><li data-i18n="wc_rc2_li0">🍸 3 cocktails, één bij elke bar</li><li data-i18n="wc_rc2_li1">🥂 3 verborgen parels, plekken gereserveerd</li><li data-i18n="wc_rc2_li2">📅 vr–za · start 18.00–20.00</li><li data-i18n="wc_rc2_li3">⏱️ 3–4 uur, in je eigen tempo</li></ul>
+        <p class="wc-card-price"><b>€29,95</b><span data-i18n="per_person">per persoon</span></p>
+        <div class="wc-rcard-btns">
+          <a class="wc-btn wc-btn-acc w-navlink" href="route-2/book/" data-i18n="wc_rc_book">Boek nu</a>
+          <a class="wc-rcard-link w-navlink" href="route-2/" data-i18n="wc_card_btn">Bekijk route</a>
+        </div>
+      </div>
+    </article>
+    <article class="wc-card wc-rcard" style="--acc-text:#df605e;--acc-g1:#d63331;--acc-g2:#cd0604;--acc-g3:#ac0503;--acc-ink:#ffffff;--acc-badge:#cd0604;--acc-glow:rgba(205,6,4,.5)">
+      <a class="wc-rcard-hero" href="route-3-premium/" aria-label="Rotterdam Premium">
+        <img src="../../rotterdam/route-3-premium/bobbys-gin-bartender.jpg" alt="Een bartender maakt een cocktail met Bobby's Gin op de Rotterdam Premium-route" width="800" height="1000" loading="lazy" decoding="async">
+        <span class="wc-rcard-title"><span class="wc-rcard-city" data-i18n="wc_rc3_name">Premium</span><span class="wc-rcard-big" data-i18n="wc_rc3_tag">High-end bars</span></span>
+        <span class="wc-rcard-badge" data-i18n="wc_rc3_badge">Bobby's Gin</span>
+      </a>
+      <div class="wc-card-body">
+        <p class="wc-rcard-desc" data-i18n="wc_rc3_desc">Drie high-end bars, prachtige uitzichten en bij elke stop een signature cocktail met Bobby's Gin.</p>
+        <ul class="wc-rcard-list"><li data-i18n="wc_rc3_li0">🍸 3 premium cocktails met Bobby's Gin</li><li data-i18n="wc_rc3_li1">🥂 3 high-end bars, plekken gereserveerd</li><li data-i18n="wc_rc3_li2">📅 di–za · start 17.00–20.30</li><li data-i18n="wc_rc3_li3">⏱️ 3–4 uur, in je eigen tempo</li></ul>
+        <p class="wc-card-price"><b>€34,95</b><span data-i18n="per_person">per persoon</span></p>
+        <div class="wc-rcard-btns">
+          <a class="wc-btn wc-btn-acc w-navlink" href="route-3-premium/book/" data-i18n="wc_rc_book">Boek nu</a>
+          <a class="wc-rcard-link w-navlink" href="route-3-premium/" data-i18n="wc_card_btn">Bekijk route</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <p class="wc-cards-note" data-i18n="wc_cards_note">Route 1 en Route 2 lopen tot 31 december ook op donderdag.</p>
+</section>
+
+<section class="wc-group">
+  <img src="../../rotterdam/route-2/friends-cocktails-lounge.jpg" alt="Vrienden delen cocktails op een rode bank in een bar met kaarslicht" width="1600" height="1066" loading="lazy" decoding="async">
+  <div class="wc-group-txt wg-reveal">
+    <h2 data-i18n="wc_group_h2">Groeps<em>aanvragen</em> 🍸</h2>
+    <p data-i18n="wc_group_p1">Teamuitje, verjaardag of vrijgezellenfeest? Elke Rotterdamse route is te boeken voor je groep.</p>
+    <p data-i18n="wc_group_p2">Een vaste route langs drie van de beste cocktailbars van Rotterdam, met bij elke stop een gereserveerde plek. Voor 7 tot 30 personen, vanaf €32,95 per persoon.</p>
+    <a class="wc-btn wc-btn-outline w-group-btn w-navlink" href="../groups/" data-i18n="wc_group_btn">Groepsaanvraag</a>
   </div>
 </section>
 
-<!-- ============================================================
-     SECTION: ROUTES (#routes) — CITY-EDIT — the one job of this page.
-     This city's route cards. Primary "Book Now" → the EXISTING Wix
-     booking-calendar URL (target="_top"); secondary "View route" →
-     the internal route page in this folder.
-     NOTE: route folder slugs (city-centre / hidden-gems /
-     premium-gin-walk) are the SITE-PLAN best guesses — Maroussia
-     confirms real neighbourhood names before cutover (Decision #2).
-     ============================================================ -->
-<section class="w-section" id="routes">
-  <div class="w-head w-pad wg-reveal"><h2 data-i18n="routes_h2">Kies je <br class="w-br-m">Rotterdam-route</h2><p data-i18n="routes_p">3 routes · vanaf €29,95 per persoon</p></div>
-  <div class="w-scroller-wrap">
-    <button class="w-arrow w-arrow-left" data-target="routesScroller" aria-label="Naar links scrollen">&#8249;</button>
-    <button class="w-arrow w-arrow-right" data-target="routesScroller" aria-label="Naar rechts scrollen">&#8250;</button>
-    <div class="w-scroller wg-stagger" id="routesScroller">
-      <!-- Rotterdam Route 1 — City Centre (Witte de With) — Thu–Sat, owner-confirmed 2026-07-06 -->
-      <div class="w-citycard"><div class="w-citycard-img"><img class="w-citycard-img-inner" loading="lazy" decoding="async" src="../../rotterdam/route-1/witte-de-with-hero.jpg" alt="Rotterdam Route 1 — Witte de With en centrum"><div class="w-citycard-overlay"></div><div class="w-citycard-badge">Route 1</div><div class="w-citycard-flag" data-i18n="flag_localfav">Lokale favoriet</div></div><div class="w-citycard-body"><div class="w-citycard-route" data-i18n="rc1_route">Rotterdam Route 1 · Centrum</div><div class="w-citycard-rows"><div class="w-citycard-row" data-i18n="rc1_theme">★ Thema: Lokale favorieten</div><div class="w-citycard-row" data-i18n="rc1_loc">📍 Start in de Witte de Withstraat</div><div class="w-citycard-row" data-i18n="rc1_day">📅 do–za · start 17.00</div><div class="w-citycard-row" data-i18n="time34">🕐 3–4 uur</div></div><div class="w-citycard-price">€29,95 <small data-i18n="per_person">per persoon</small></div><div class="w-citycard-actions"><a href="route-1/book/" class="w-citycard-btn w-citycard-btn-primary" data-i18n="book">Boek je walk</a><a href="route-1/" class="w-citycard-btn w-citycard-btn-secondary" data-i18n="info">Bekijk route</a></div></div></div>
-      <!-- Rotterdam Route 2 — Hidden Gems (best seller) -->
-      <div class="w-citycard"><div class="w-citycard-img"><img class="w-citycard-img-inner" loading="lazy" decoding="async" src="../../rotterdam/route-2/hidden-gems-hero.jpg" alt="Rotterdam Route 2 — verborgen parels van cocktailbars"><div class="w-citycard-overlay"></div><div class="w-citycard-badge">Route 2</div><div class="w-citycard-flag" data-i18n="flag_best">Bestseller</div></div><div class="w-citycard-body"><div class="w-citycard-route" data-i18n="rc2_route">Rotterdam Route 2 · Centrum</div><div class="w-citycard-rows"><div class="w-citycard-row" data-i18n="rc2_theme">★ Thema: Verborgen parels</div><div class="w-citycard-row" data-i18n="rc2_loc">📍 Drie gloednieuwe bars in het centrum</div><div class="w-citycard-row" data-i18n="rc2_day">📅 do–za · start 18.00–20.00</div><div class="w-citycard-row" data-i18n="time34">🕐 3–4 uur</div></div><div class="w-citycard-urgency" data-i18n="rc2_urgency">🔥 Onze meest geboekte route</div><div class="w-citycard-price">€29,95 <small data-i18n="per_person">per persoon</small></div><div class="w-citycard-actions"><a href="route-2/book/" class="w-citycard-btn w-citycard-btn-primary" data-i18n="book">Boek je walk</a><a href="route-2/" class="w-citycard-btn w-citycard-btn-secondary" data-i18n="info">Bekijk route</a></div></div></div>
-      <!-- Rotterdam Premium — Bobby's Gin Walk (€34,95) -->
-      <div class="w-citycard"><div class="w-citycard-img"><img class="w-citycard-img-inner" loading="lazy" decoding="async" src="../../rotterdam/route-3-premium/premium-gin-walk-hero.jpg" alt="Rotterdam Premium — uitzicht op de Erasmusbrug vanuit de skybar"><div class="w-citycard-overlay"></div><div class="w-citycard-badge">Premium</div><div class="w-citycard-flag" data-i18n="flag_premium">Stijlvolle bars</div></div><div class="w-citycard-body"><div class="w-citycard-route" data-i18n="rc3_route">Rotterdam Premium<br>Bobby's Gin Walk</div><div class="w-citycard-rows"><div class="w-citycard-row" data-i18n="rc3_theme">★ Thema: High-end bars</div><div class="w-citycard-row" data-i18n="rc3_loc">📍 Skybar met uitzicht op de Erasmusbrug</div><div class="w-citycard-row" data-i18n="rc3_day">📅 di–za · start 17.00–20.30</div><div class="w-citycard-row" data-i18n="time34">🕐 3–4 uur</div></div><div class="w-citycard-price">€34,95 <small data-i18n="per_person">per persoon</small></div><div class="w-citycard-actions"><a href="route-3-premium/book/" class="w-citycard-btn w-citycard-btn-primary" data-i18n="book">Boek je walk</a><a href="route-3-premium/" class="w-citycard-btn w-citycard-btn-secondary" data-i18n="info">Bekijk route</a></div></div></div>
-    </div>
-  </div>
-  <div class="w-pad" style="text-align:center;margin-top:18px;"><span data-i18n="route_reassure" style="display:inline-block;font-size:12.5px;font-weight:700;color:#3f2b21;letter-spacing:0.01em;">✓ Reserveringen &amp; routekaart inbegrepen<span class="w-sep-m">&nbsp;·&nbsp;</span><br class="w-br-m">✓ Mocktail-optie op elke route<span class="w-sep-m">&nbsp;·&nbsp;</span><br class="w-br-m">✓ Vragen? <a class="w-mail" href="mailto:info@wogoamsterdam.com">Stuur ons een bericht</a></span></div>
-</section>
+</div>
 
-
-<!-- ============================================================
-     SECTION: FAQ LINK — V7 CLEAN: one line only, no accordion here;
-     all Q&A lives at /faq/. Dark band keeps the light→dark rhythm
-     between the light route cards and the espresso footer.
-     Cream link on #201611 — WCAG AAA contrast.
-     ============================================================ -->
 </main>
 <!-- ===== WOGO SHARED FOOTER v4 (copied verbatim onto every page — keep IDENTICAL.
      Discover links point at the internal pages on every page (incl. the homepage);
@@ -871,30 +1067,64 @@
      Keys shared with the homepage (nav_*, foot_*) keep the homepage's
      exact NL text. ===== */
   var NL = {
+    /* --- WOGO CITY PAGE v1 (hero, story, how it works, groups) --- */
+    wc_city: "Rotterdam",
+    wc_big: "Cocktail Walk",
+    wc_tag: "Drie routes",
+    wc_hub_btn: "Kies je route",
+    wc_routes_h2: "Drie routes, <em>één stad</em>",
+    wc_routes_sub: "Kies de avond die bij je past. Elke route: drie bars, drie cocktails en bij elke stop een gereserveerde plek.",
+    wc_r1_h: "Route 1",
+    wc_r1_theme: "★ Lokale favorieten",
+    wc_r1_day: "📅 vr–za · start 17.00",
+    wc_card_btn: "Bekijk route",
+    wc_r2_h: "Route 2",
+    wc_r2_theme: "★ Verborgen parels · onze meest geboekte route",
+    wc_r2_day: "📅 vr–za · start 18.00–20.00",
+    wc_r3_h: "Premium",
+    wc_r3_theme: "★ Bobby's Gin · high-end bars",
+    wc_r3_day: "📅 di–za · start 17.00–20.30",
+    wc_rc1_name: "Route 1",
+    wc_rc1_tag: "Lokale favorieten",
+    wc_rc1_badge: "Lokale favoriet",
+    wc_rc1_desc: "Begin bij een nieuwe hotspot in Witte de With en ontdek drie lokale favorieten van Rotterdam in één onvergetelijke avond.",
+    wc_rc1_li0: "🍸 3 cocktails, één bij elke bar",
+    wc_rc1_li1: "🥂 3 bars, je plekken gereserveerd",
+    wc_rc1_li2: "📅 vr–za · start 17.00",
+    wc_rc1_li3: "⏱️ 3–4 uur, in je eigen tempo",
+    wc_rc2_name: "Route 2",
+    wc_rc2_tag: "Verborgen parels",
+    wc_rc2_badge: "Bestseller",
+    wc_rc2_desc: "Onze meest geboekte route: van een hotspot voor creatieve shots tot een stijlvolle bar waar klassiekers en moderne creaties samenkomen.",
+    wc_rc2_li0: "🍸 3 cocktails, één bij elke bar",
+    wc_rc2_li1: "🥂 3 verborgen parels, plekken gereserveerd",
+    wc_rc2_li2: "📅 vr–za · start 18.00–20.00",
+    wc_rc2_li3: "⏱️ 3–4 uur, in je eigen tempo",
+    wc_rc3_name: "Premium",
+    wc_rc3_tag: "High-end bars",
+    wc_rc3_badge: "Bobby's Gin",
+    wc_rc3_desc: "Drie high-end bars, prachtige uitzichten en bij elke stop een signature cocktail met Bobby's Gin.",
+    wc_rc3_li0: "🍸 3 premium cocktails met Bobby's Gin",
+    wc_rc3_li1: "🥂 3 high-end bars, plekken gereserveerd",
+    wc_rc3_li2: "📅 di–za · start 17.00–20.30",
+    wc_rc3_li3: "⏱️ 3–4 uur, in je eigen tempo",
+    wc_rc_book: "Boek nu",
+    wc_cards_note: "Route 1 en Route 2 lopen tot 31 december ook op donderdag.",
+    wc_group_h2: "Groeps<em>aanvragen</em> 🍸",
+    wc_group_p1: "Teamuitje, verjaardag of vrijgezellenfeest? Elke Rotterdamse route is te boeken voor je groep.",
+    wc_group_p2: "Een vaste route langs drie van de beste cocktailbars van Rotterdam, met bij elke stop een gereserveerde plek. Voor 7 tot 30 personen, vanaf €32,95 per persoon.",
+    wc_group_btn: "Groepsaanvraag",
+    ticket_trust: "★ 4,4 op Google · 4,2 op Trustpilot · 100.000+ gasten",
     /* --- hero (lean: eyebrow + H1 + subline + one CTA; hero_brand / hero_p /
        hero trust strip removed in V5) --- */
-    hero_h1: "Rotterdam Cocktail Walk",
-    hero_cities: "Rotterdam · Centrum",
-    hero_sub: "Drie bars. Drie cocktails. Eén onvergetelijke avond.",
-    hero_cta: "Kies je route",
     /* --- routes --- */
-    routes_h2: "Kies je <br class=\"w-br-m\">Rotterdam-route",
-    routes_p: "3 routes · vanaf €29,95 per persoon",
-    route_reassure: "✓ Reserveringen &amp; routekaart inbegrepen<span class=\"w-sep-m\">&nbsp;·&nbsp;</span><br class=\"w-br-m\">✓ Mocktail-optie op elke route<span class=\"w-sep-m\">&nbsp;·&nbsp;</span><br class=\"w-br-m\">✓ Vragen? <a class=\"w-mail\" href=\"mailto:info@wogoamsterdam.com\">Stuur ons een bericht</a>",
     per_person: "per persoon", book: "Boek je walk", info: "Bekijk route",
-    time34: "🕐 3–4 uur",
     flag_new: "Nieuw", flag_premium: "Stijlvolle bars", flag_best: "Bestseller", flag_localfav: "Lokale favoriet",
-    rc1_route: "Rotterdam Route 1 · Centrum", rc1_theme: "★ Thema: Lokale favorieten", rc1_loc: "📍 Start in de Witte de Withstraat", rc1_day: "📅 do–za · start 17.00",
-    rc2_route: "Rotterdam Route 2 · Centrum", rc2_theme: "★ Thema: Verborgen parels", rc2_loc: "📍 Drie gloednieuwe bars in het centrum", rc2_day: "📅 do–za · start 18.00–20.00", rc2_urgency: "🔥 Onze meest geboekte route",
-    rc3_route: "Rotterdam Premium<br>Bobby's Gin Walk", rc3_theme: "★ Thema: High-end bars", rc3_loc: "📍 Skybar met uitzicht op de Erasmusbrug", rc3_day: "📅 di–za · start 17.00–20.30",
     /* --- spotlight review REMOVED in V3 (reviews live on the homepage only);
        how-it-works / cross-city / groups / gift-card strips + FAQ accordion +
        final CTA REMOVED in V7 (clean city hub) — keys deleted with them --- */
-    /* --- FAQ link line (the full FAQ lives at /faq/) --- */
-    faq_more: "Vragen? Bekijk de volledige FAQ →",
     /* --- nav --- */
     nav_routes: "Routes", nav_how: "Hoe het werkt", nav_groups: "Groepen 7+", nav_gift: "Cadeaukaarten", nav_faq: "FAQ", nav_about: "Over WOGO", nav_cta: "Bekijk routes",
-    sticky_cta: "Bekijk routes · vanaf €29,95",
     /* --- footer --- */
     foot_tag: "Drie zorgvuldig gekozen bars.<br>Eén avond die je altijd bijblijft.",
     foot_c1_h: "Routes", foot_c2_h: "Ontdek",
