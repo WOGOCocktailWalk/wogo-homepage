@@ -681,7 +681,61 @@
 <section class="w-calsec" id="wogo-book">
   <div class="w-pad">
     <link rel="stylesheet" href="../../backend/widget/wogo-calendar.css?v=5a713998">
+    <!-- START CHOICE (owner, 1 Dec 2026): Amsterdam has two starts, NDSM or the
+         city centre. Each start is its own route in the booking system
+         (amsterdam = NDSM, amsterdam-centre = city centre), so bars, times and
+         the map are always right. The bars themselves stay a surprise. -->
+    <style>
+      .w-start { max-width: 720px; margin: 0 auto 18px; }
+      .w-start-h { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #643e2b; margin: 0 0 10px; }
+      .w-start-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .w-start-opt { display: block; border: 1.5px solid #e7d3c6; background: #fffaf6; border-radius: 16px; padding: 14px 16px; cursor: pointer; }
+      .w-start-opt.on { border: 2px solid #3f2b21; padding: 13.5px 15.5px; }
+      .w-start-opt input { accent-color: #3f2b21; width: 18px; height: 18px; margin: 0 10px 0 0; vertical-align: -3px; }
+      .w-start-name { font-size: 15px; font-weight: 800; color: #201611; }
+      .w-start-sub { display: block; font-size: 13px; color: #643e2b; margin: 6px 0 0 28px; line-height: 1.45; }
+      .w-start-note { font-size: 12px; color: #8a6a58; margin: 10px 0 0; }
+      @media (max-width: 420px) { .w-start-sub { margin-left: 0; } }
+    </style>
+    <div class="w-start" role="radiogroup" aria-labelledby="wStartH">
+      <div class="w-start-h" id="wStartH" data-i18n="start_h">Where do you want to start?</div>
+      <div class="w-start-grid">
+        <label class="w-start-opt on"><input type="radio" name="wStart" value="amsterdam" checked><span class="w-start-name" data-i18n="start_ndsm">NDSM wharf</span><span class="w-start-sub" data-i18n="start_ndsm_sub">Waterfront start, free ferry from Central Station · Thu–Sat, start 19:30</span></label>
+        <label class="w-start-opt"><input type="radio" name="wStart" value="amsterdam-centre"><span class="w-start-name" data-i18n="start_centre">City centre</span><span class="w-start-sub" data-i18n="start_centre_sub">Start near Leidseplein, all bars within walking distance · Thu–Sat, start 20:00</span></label>
+      </div>
+      <p class="w-start-note" data-i18n="start_note">Same price, same three cocktails. The bars stay a surprise until you book.</p>
+    </div>
     <div class="wogo-calendar" data-route="amsterdam" data-hide-title="1"></div>
+    <script>
+    (function () {
+      // ?start=centre opens the city-centre start directly (set BEFORE the widget mounts).
+      try {
+        if (/[?&]start=centre\b/.test(location.search)) {
+          var c = document.querySelector('input[name="wStart"][value="amsterdam-centre"]');
+          if (c) c.checked = true;
+          var m = document.querySelector('#wogo-book .wogo-calendar');
+          if (m) m.setAttribute('data-route', 'amsterdam-centre');
+        }
+      } catch (e) {}
+      function current() { var r = document.querySelector('input[name="wStart"]:checked'); return r ? r.value : 'amsterdam'; }
+      function paint() {
+        document.querySelectorAll('.w-start-opt').forEach(function (l) { l.classList.toggle('on', !!l.querySelector('input:checked')); });
+      }
+      function remount() {
+        paint();
+        var old = document.querySelector('#wogo-book .wogo-calendar');
+        if (!old || old.getAttribute('data-route') === current()) return;
+        var fresh = document.createElement('div');
+        fresh.className = 'wogo-calendar';
+        fresh.setAttribute('data-route', current());
+        fresh.setAttribute('data-hide-title', '1');
+        old.parentNode.replaceChild(fresh, old);
+        if (window.WogoCalendar) { fresh.setAttribute('data-wc-ready', '1'); window.WogoCalendar.mount(fresh); }
+      }
+      document.querySelectorAll('input[name="wStart"]').forEach(function (r) { r.addEventListener('change', remount); });
+      paint();
+    })();
+    </script>
     <script src="../../backend/widget/wogo-calendar.js?v=5a713998" defer></script>
     <div class="w-book-trust">
       <p class="w-book-trustline" data-i18n="bt_trust">★ 4.4 on Google · 100,000+ guests · Secure payment · 18+</p>
@@ -1086,7 +1140,13 @@
     "crumb_city": "Amsterdam",
     "bh_eyebrow": "Amsterdam",
     "bh_h1": "Boek je <span class=\"w-book-city\">Amsterdam</span> walk",
-    "bh_reassure": "Kies hieronder je datum en tijd. Bij elke stop is een plek voor je gereserveerd, jij hoeft alleen op te dagen."
+    "bh_reassure": "Kies hieronder je datum en tijd. Bij elke stop is een plek voor je gereserveerd, jij hoeft alleen op te dagen.",
+    "start_h": "Waar wil je starten?",
+    "start_ndsm": "NDSM-werf",
+    "start_ndsm_sub": "Start aan het water, gratis pont vanaf Centraal Station · do–za, start 19:30",
+    "start_centre": "Centrum",
+    "start_centre_sub": "Start bij het Leidseplein, alle bars op loopafstand · do–za, start 20:00",
+    "start_note": "Zelfde prijs, zelfde drie cocktails. De bars blijven een verrassing tot je boekt."
   };
 
   /* ===== SHARED NAV/FOOTER v4 wiring =====
