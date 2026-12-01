@@ -423,6 +423,7 @@ const GUEST_STRINGS = {
       "A curated walk through the city's most-loved hidden bars",
       'Nothing to organise on the night — just turn up and enjoy',
     ],
+    seatNote: 'Good to know: every bar holds a spot for your group. That can be at a table or at the bar, depending on how busy it is.',
     mapTitle: 'Your route map',
     mapIntro: 'Your full itinerary lives here — the bars, the order, and each bar’s own WOGO cocktail menu.',
     mapButton: 'Open your route map',
@@ -458,6 +459,7 @@ const GUEST_STRINGS = {
       'Een uitgekiende wandeling langs de leukste verborgen bars van de stad',
       'Niets te regelen op de avond zelf — kom gewoon langs en geniet',
     ],
+    seatNote: 'Goed om te weten: bij elke bar staat een plek voor jullie klaar. Dat kan aan tafel zijn of aan de bar, afhankelijk van de drukte.',
     mapTitle: 'Je routekaart',
     mapIntro: 'Je volledige route staat hier — de bars, de volgorde en het eigen WOGO-cocktailmenu van elke bar.',
     mapButton: 'Open je routekaart',
@@ -543,9 +545,13 @@ export function renderGuestConfirmation(booking, route, opts = {}) {
   const addonsSection = addonsBlock(opts.addons, lang);
   const addonAllergiesSection = allergiesNotesBlock(booking.addon_notes, lang);
 
+  // Owner, 1 Dec 2026 (a bar's feedback): say plainly that the reserved spot
+  // can be at the bar, not necessarily at a table.
+  const seatSection = `<p style="margin:0 0 22px;font-size:13.5px;line-height:1.5;color:${C.brown};">${escapeHtml(t.seatNote)}</p>`;
+
   const content = `
     ${detailPanel(rows, C.salmonDeep)}
-    ${notesSection}${addonAllergiesSection}${addonsSection}${mapSection}
+    ${seatSection}${notesSection}${addonAllergiesSection}${addonsSection}${mapSection}
     <div style="border-top:1px solid ${C.line};margin:26px 0 22px;"></div>
     ${quietSection(t.goodToKnowTitle, t.goodToKnow)}
     ${quietSection(t.howItWorksTitle, t.howItWorks)}
