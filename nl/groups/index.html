@@ -213,6 +213,11 @@
   .w-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 780px; margin: 0 auto; }
   .w-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--wogo-cream); border: 1.5px solid rgba(63,43,33,0.16); color: var(--wogo-brown); font-size: 13.5px; font-weight: 700; letter-spacing: 0.01em; padding: 11px 18px; border-radius: 999px; box-shadow: 0 2px 8px rgba(63,43,33,0.06); }
   .w-chip .w-chip-ico { font-size: 15px; line-height: 1; }
+  .w-occ-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 780px; margin: 26px auto 0; }
+  .w-occ-card { background: var(--wogo-cream); border: 1.5px solid rgba(63,43,33,0.16); border-radius: 16px; padding: 20px 22px; text-align: left; }
+  .w-occ-card h3 { font-size: 15px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--wogo-espresso); margin-bottom: 6px; }
+  .w-occ-card p { font-size: 13.5px; line-height: 1.55; color: var(--wogo-brown); font-weight: 500; }
+  @media (max-width: 640px) { .w-occ-grid { grid-template-columns: 1fr; gap: 10px; } }
   .w-section.peach .w-chip { background: rgba(255,255,255,0.62); border-color: rgba(63,43,33,0.18); box-shadow: none; }
   /* Two-column photo + content (reuses .w-group-wrap flex from above) */
   .w-group-photo { flex: 1 1 380px; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px rgba(63,43,33,0.20); aspect-ratio: 10 / 7; }
@@ -638,10 +643,20 @@
   <div class="w-chips wg-stagger">
     <span class="w-chip"><span class="w-chip-ico" aria-hidden="true">👰</span><span data-i18n="occ_c1">Vrijgezellenfeesten</span></span>
     <span class="w-chip"><span class="w-chip-ico" aria-hidden="true">🎂</span><span data-i18n="occ_c2">Verjaardagen</span></span>
-    <span class="w-chip"><span class="w-chip-ico" aria-hidden="true">🥂</span><span data-i18n="occ_c3">Teamuitjes</span></span>
-    <span class="w-chip"><span class="w-chip-ico" aria-hidden="true">💼</span><span data-i18n="occ_c4">Bedrijfsevenementen</span></span>
+    <span class="w-chip"><span class="w-chip-ico" aria-hidden="true">🥂</span><span data-i18n="occ_c3">Bedrijfsuitjes</span></span>
+    <span class="w-chip"><span class="w-chip-ico" aria-hidden="true">💼</span><span data-i18n="occ_c4">Teamuitjes</span></span>
     <span class="w-chip"><span class="w-chip-ico" aria-hidden="true">🎓</span><span data-i18n="occ_c5">Diploma-uitreikingen</span></span>
     <span class="w-chip"><span class="w-chip-ico" aria-hidden="true">✨</span><span data-i18n="occ_c6">Gewoon omdat het kan</span></span>
+  </div>
+  <div class="w-occ-grid">
+    <div class="w-occ-card">
+      <h3 data-i18n="occ_k1_h">Vrijgezellenfeest</h3>
+      <p data-i18n="occ_k1_p">Een cocktail walk als vrijgezellenfeest in Rotterdam, Delft, Amsterdam of Groningen. Drie bars, drie cocktails per persoon en plekken gereserveerd voor de hele groep.</p>
+    </div>
+    <div class="w-occ-card">
+      <h3 data-i18n="occ_k2_h">Bedrijfsuitje</h3>
+      <p data-i18n="occ_k2_p">Een bedrijfsuitje of teamuitje zonder gedoe: één contactpersoon en één plan voor 7 tot 30 collega's. In Rotterdam, Delft, Amsterdam of Groningen.</p>
+    </div>
   </div>
   <p style="text-align:center;margin-top:26px;">
     <a href="#enquire" class="w-scroll" data-i18n="occ_link" style="display:inline-block;font-size:13.5px;font-weight:800;color:var(--wogo-brown);text-decoration:underline;text-underline-offset:3px;">Vertel ons jullie plan →</a>
@@ -1190,11 +1205,15 @@
     occ_h2: "Hoe jullie ook willen vieren",
     occ_c1: "Vrijgezellenfeesten",
     occ_c2: "Verjaardagen",
-    occ_c3: "Teamuitjes",
-    occ_c4: "Bedrijfsevenementen",
+    occ_c3: "Bedrijfsuitjes",
+    occ_c4: "Teamuitjes",
     occ_c5: "Diploma-uitreikingen",
     occ_c6: "Gewoon omdat het kan",
     occ_link: "Vertel ons jullie plan →",
+    occ_k1_h: "Vrijgezellenfeest",
+    occ_k1_p: "Een cocktail walk als vrijgezellenfeest in Rotterdam, Delft, Amsterdam of Groningen. Drie bars, drie cocktails per persoon en plekken gereserveerd voor de hele groep.",
+    occ_k2_h: "Bedrijfsuitje",
+    occ_k2_p: "Een bedrijfsuitje of teamuitje zonder gedoe: één contactpersoon en één plan voor 7 tot 30 collega's. In Rotterdam, Delft, Amsterdam of Groningen.",
     /* --- what a group walk contains --- */
     cont_eyebrow: "Wat een groepswandeling bevat",
     cont_h2: "Alles geregeld, <br class=\"w-br-m\">Vanaf €32,95 per persoon",
