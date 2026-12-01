@@ -435,6 +435,7 @@
     --wc-serif:'WC Playfair','Playfair Display',Georgia,'Times New Roman',serif;
     --wc-body:'WC Inter','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
     background:var(--ink);color:var(--blush);font:300 17px/1.85 var(--wc-body);overflow:hidden}
+  @supports (overflow-x:clip){.wc{overflow:visible;overflow-x:clip}}
   .wc *,.wc *:before,.wc *:after{box-sizing:border-box}
   .wc :where(h1,h2,h3,p,ul,ol,li,figure){margin:0;padding:0}
   .wc :where(img){display:block;max-width:100%}
