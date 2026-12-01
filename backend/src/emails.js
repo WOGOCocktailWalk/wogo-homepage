@@ -328,8 +328,8 @@ const ADDONS_TITLE = { en: 'Extras ordered', nl: "Bestelde extra's" };
 // time. Guests never see it (the guest already knows they paid), so it is
 // passed explicitly by the two bar-facing renderers rather than defaulted on.
 const ADDONS_PREPAID_NOTE = {
-  en: 'Already paid by the guest at booking. Please invoice WOGO as agreed and do not charge at the table.',
-  nl: 'Al door de gast betaald bij het boeken. Factureer dit zoals afgesproken aan WOGO en reken het niet af aan tafel.',
+  en: 'Already paid by the guest at booking. Please invoice WOGO as agreed and do not charge the guests.',
+  nl: 'Al door de gast betaald bij het boeken. Factureer dit zoals afgesproken aan WOGO en reken het niet af bij de gasten.',
 };
 
 /**
@@ -411,10 +411,10 @@ function priceLine(booking, route, addons) {
 const GUEST_STRINGS = {
   en: {
     subject: (r) => `You're booked — ${r.city} Cocktail Walk 🍸`,
-    preheader: 'Your tables are reserved. Everything for your night out is inside.',
+    preheader: 'Your spots are reserved. Everything for your night out is inside.',
     chip: (r) => `${r.city} · Self-guided cocktail walk`,
     heading: (n) => `You're booked${n ? ', ' + n : ''}! 🍸`,
-    intro: 'Everything is arranged — your tables are held. Here are the essentials, your route map, and a few things worth knowing before you go.',
+    intro: 'Everything is arranged — your spots are reserved. Here are the essentials, your route map, and a few things worth knowing before you go.',
     labels: { route: 'Experience', date: 'Date', time: 'Start time', party: 'Guests', total: 'Total paid', ref: 'Booking ref', gift: 'Gift card' },
     includedTitle: "What's included",
     included: [
@@ -446,10 +446,10 @@ const GUEST_STRINGS = {
   },
   nl: {
     subject: (r) => `Je boeking is bevestigd — ${r.city} Cocktail Walk 🍸`,
-    preheader: 'Je tafels staan gereserveerd. Alles voor je avondje uit staat hierin.',
+    preheader: 'Je plekken staan gereserveerd. Alles voor je avondje uit staat hierin.',
     chip: (r) => `${r.city} · Zelfgeleide cocktail walk`,
     heading: (n) => `Je boeking is bevestigd${n ? ', ' + n : ''}! 🍸`,
-    intro: 'Alles is geregeld — je tafels staan klaar. Hier zijn je gegevens, je routekaart en een paar dingen die handig zijn om te weten.',
+    intro: 'Alles is geregeld — je plekken zijn gereserveerd. Hier zijn je gegevens, je routekaart en een paar dingen die handig zijn om te weten.',
     labels: { route: 'Ervaring', date: 'Datum', time: 'Starttijd', party: 'Gasten', total: 'Totaal betaald', ref: 'Boekingsnr.', gift: 'Cadeaubon' },
     includedTitle: 'Wat is inbegrepen',
     included: [
@@ -655,31 +655,31 @@ export function renderOwnerNotification(booking, route, opts = {}) {
 const BAR_NOTIFICATION_STRINGS = {
   en: {
     badge: 'New WOGO reservation',
-    heroTitle: (party, time) => `Table for ${party} at ${time}`,
+    heroTitle: (party, time) => `Reservation for ${party} at ${time}`,
     heading: (barName) => `Hi ${barName},`,
     intro: 'A WOGO Cocktail Walk group is on the way to you. Here is everything you need.',
-    preheader: (party, time) => `Hold a table for ${party} at ${time}.`,
+    preheader: (party, time) => `Hold a spot for ${party} at ${time}.`,
     subject: (time, party, date) => `WOGO reservation · ${time} · ${party} guests · ${date}`,
     arrivalLabel: 'Arrival time',
-    tableCaption: (party, dateLong) => `Table for ${party} · ${dateLong}`,
+    tableCaption: (party, dateLong) => `Reservation for ${party} · ${dateLong}`,
     labels: { party: 'Party', route: 'Route', guestName: 'Guest name', guestContact: 'Guest contact' },
     guestWord: (p) => (p === 1 ? 'guest' : 'guests'),
     closing: (party, time) =>
-      `Please hold a table for <strong>${party}</strong> at <strong>${time}</strong>. This is part of a WOGO Cocktail Walk — the group moves between bars on a staggered schedule across the evening, so this is <strong>your</strong> arrival time for them. Need to reach the guests? Use the contact details above.`,
+      `Please hold a spot for <strong>${party}</strong> at <strong>${time}</strong>. This is part of a WOGO Cocktail Walk — the group moves between bars on a staggered schedule across the evening, so this is <strong>your</strong> arrival time for them. Need to reach the guests? Use the contact details above.`,
   },
   nl: {
     badge: 'Nieuwe WOGO-reservering',
-    heroTitle: (party, time) => `Tafel voor ${party} om ${time}`,
+    heroTitle: (party, time) => `Reservering voor ${party} om ${time}`,
     heading: (barName) => `Hoi ${barName},`,
     intro: 'Er komt een WOGO Cocktail Walk groep naar jullie toe. Hier is alles wat je nodig hebt.',
-    preheader: (party, time) => `Reserveer een tafel voor ${party} om ${time}.`,
+    preheader: (party, time) => `Houd een plek vrij voor ${party} om ${time}.`,
     subject: (time, party, dateShortNl) => `WOGO reservering · ${time} · ${party} gasten · ${dateShortNl}`,
     arrivalLabel: 'Aankomsttijd',
-    tableCaption: (party, dateLong) => `Tafel voor ${party} · ${dateLong}`,
+    tableCaption: (party, dateLong) => `Reservering voor ${party} · ${dateLong}`,
     labels: { party: 'Gezelschap', route: 'Route', guestName: 'Naam gast', guestContact: 'Contact gast' },
     guestWord: (p) => (p === 1 ? 'gast' : 'gasten'),
     closing: (party, time) =>
-      `Reserveer alsjeblieft een tafel voor <strong>${party}</strong> om <strong>${time}</strong>. Dit is onderdeel van een WOGO Cocktail Walk: de groep bezoekt de bars volgens een vast schema, dus dit is <strong>jullie</strong> aankomsttijd. Wil je de gasten bereiken? Gebruik de contactgegevens hierboven.`,
+      `Houd alsjeblieft een plek vrij voor <strong>${party}</strong> om <strong>${time}</strong>. Dit is onderdeel van een WOGO Cocktail Walk: de groep bezoekt de bars volgens een vast schema, dus dit is <strong>jullie</strong> aankomsttijd. Wil je de gasten bereiken? Gebruik de contactgegevens hierboven.`,
   },
 };
 
@@ -1062,30 +1062,30 @@ const BAR_RESCHEDULE_STRINGS = {
     heroTitle: (time) => `New time ${time}`,
     heading: (barName) => `Hi ${barName},`,
     intro: 'A WOGO reservation has been rescheduled. Here is the new arrival time.',
-    preheader: (party, time) => `Moved: now hold a table for ${party} at ${time}.`,
+    preheader: (party, time) => `Moved: now hold a spot for ${party} at ${time}.`,
     subject: (time, date, party) => `WOGO reservation MOVED · now ${time} · ${date} · ${party} guests`,
     arrivalLabel: 'New arrival time',
-    tableCaption: (party, dateLong) => `Table for ${party} · ${dateLong}`,
+    tableCaption: (party, dateLong) => `Reservation for ${party} · ${dateLong}`,
     labels: { party: 'Party', route: 'Route', guestName: 'Guest name', guestContact: 'Guest contact' },
     guestWord: (p) => (p === 1 ? 'guest' : 'guests'),
     wasLabel: 'Was:',
-    wasSuffix: '— please release that table.',
-    closing: 'This WOGO reservation has <strong>moved</strong>. Please release the earlier table and hold the new one shown above. Need to reach the guests? Use the contact details above.',
+    wasSuffix: '— please release that spot.',
+    closing: 'This WOGO reservation has <strong>moved</strong>. Please release the earlier spot and hold the new one shown above. Need to reach the guests? Use the contact details above.',
   },
   nl: {
     badge: 'Reservering verplaatst',
     heroTitle: (time) => `Nieuwe tijd ${time}`,
     heading: (barName) => `Hoi ${barName},`,
     intro: 'Een WOGO-reservering is verzet. Hier is de nieuwe aankomsttijd.',
-    preheader: (party, time) => `Verplaatst: reserveer nu een tafel voor ${party} om ${time}.`,
+    preheader: (party, time) => `Verplaatst: houd nu een plek vrij voor ${party} om ${time}.`,
     subject: (time, dateShortNl) => `WOGO reservering VERPLAATST · nu ${time} · ${dateShortNl}`,
     arrivalLabel: 'Nieuwe aankomsttijd',
-    tableCaption: (party, dateLong) => `Tafel voor ${party} · ${dateLong}`,
+    tableCaption: (party, dateLong) => `Reservering voor ${party} · ${dateLong}`,
     labels: { party: 'Gezelschap', route: 'Route', guestName: 'Naam gast', guestContact: 'Contact gast' },
     guestWord: (p) => (p === 1 ? 'gast' : 'gasten'),
     wasLabel: 'Was:',
-    wasSuffix: 'je mag die tafel vrijgeven.',
-    closing: 'Deze WOGO-reservering is <strong>verplaatst</strong>. Maak de eerdere tafel vrij en reserveer de nieuwe tafel hierboven. Wil je de gasten bereiken? Gebruik de contactgegevens hierboven.',
+    wasSuffix: 'je mag die plek vrijgeven.',
+    closing: 'Deze WOGO-reservering is <strong>verplaatst</strong>. Geef de eerdere plek vrij en houd de nieuwe plek hierboven vrij. Wil je de gasten bereiken? Gebruik de contactgegevens hierboven.',
   },
 };
 
@@ -1190,25 +1190,25 @@ export function renderGuestCancellation(booking, route, opts = {}) {
 const BAR_CANCEL_STRINGS = {
   en: {
     badge: 'Reservation cancelled',
-    heroTitle: 'Table released',
+    heroTitle: 'Reservation released',
     heading: (barName) => `Hi ${barName},`,
-    intro: 'A WOGO reservation has been cancelled — here are the details so you can free the table.',
-    preheader: (party, time) => `Cancelled: you can release the ${time} table for ${party}.`,
+    intro: 'A WOGO reservation has been cancelled — here are the details so you can free the spot.',
+    preheader: (party, time) => `Cancelled: you can release the ${time} spot for ${party}.`,
     subject: (date, time, party) => `WOGO reservation CANCELLED · ${date} ${time} · ${party} guests`,
     labels: { date: 'Date', time: 'Time', party: 'Party', guestName: 'Guest name' },
     guestWord: (p) => (p === 1 ? 'guest' : 'guests'),
-    closing: 'This WOGO reservation has been <strong>cancelled</strong> — you can release the table above. Nothing else is needed on your side.',
+    closing: 'This WOGO reservation has been <strong>cancelled</strong> — you can release the spot above. Nothing else is needed on your side.',
   },
   nl: {
     badge: 'Reservering geannuleerd',
-    heroTitle: 'Tafel vrijgegeven',
+    heroTitle: 'Reservering vrijgegeven',
     heading: (barName) => `Hoi ${barName},`,
-    intro: 'Een WOGO-reservering is geannuleerd. Hier zijn de gegevens zodat je de tafel kunt vrijgeven.',
-    preheader: (party, time) => `Geannuleerd: je mag de tafel van ${time} voor ${party} vrijgeven.`,
+    intro: 'Een WOGO-reservering is geannuleerd. Hier zijn de gegevens zodat je de plek kunt vrijgeven.',
+    preheader: (party, time) => `Geannuleerd: je mag de plek van ${time} voor ${party} vrijgeven.`,
     subject: (dateShortNl, time, party) => `WOGO reservering GEANNULEERD · ${dateShortNl} ${time} · ${party} gasten`,
     labels: { date: 'Datum', time: 'Tijd', party: 'Gezelschap', guestName: 'Naam gast' },
     guestWord: (p) => (p === 1 ? 'gast' : 'gasten'),
-    closing: 'Deze WOGO-reservering is <strong>geannuleerd</strong>. Je mag de tafel hierboven vrijgeven. Verder hoef je niets te doen.',
+    closing: 'Deze WOGO-reservering is <strong>geannuleerd</strong>. Je mag de plek hierboven vrijgeven. Verder hoef je niets te doen.',
   },
 };
 
@@ -1888,7 +1888,7 @@ const ABANDONED_STRINGS = {
     unsubscribeLink: 'Unsubscribe',
     footer: 'Questions? Just reply to this email, we read every one.',
     first: {
-      subject: (r) => `Your WOGO table in ${r.city} is still free 🍸`,
+      subject: (r) => `Your WOGO spot in ${r.city} is still free 🍸`,
       preheader: 'You started booking a cocktail walk — there is still room at that start time.',
       heading: (n) => `Still thinking it over${n ? ', ' + n : ''}?`,
       intro: 'You started booking a WOGO Cocktail Walk and did not quite finish. Good news — there is still room at that start time.',
@@ -1910,7 +1910,7 @@ const ABANDONED_STRINGS = {
     unsubscribeLink: 'Afmelden',
     footer: 'Vragen? Beantwoord gewoon deze e-mail, we lezen ze allemaal.',
     first: {
-      subject: (r) => `Je WOGO tafel in ${r.city} is nog vrij 🍸`,
+      subject: (r) => `Je WOGO-plek in ${r.city} is nog vrij 🍸`,
       preheader: 'Je was een cocktail walk aan het boeken. Er is nog plek op die starttijd.',
       heading: (n) => `Nog aan het twijfelen${n ? ', ' + n : ''}?`,
       intro: 'Je was een WOGO Cocktail Walk aan het boeken, maar kwam er niet helemaal uit. Goed nieuws: er is nog plek op die starttijd.',

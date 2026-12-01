@@ -232,7 +232,7 @@ describe('bars ALWAYS get English, whatever bar.locale says (owner decision 14 N
     assert.ok(moved.html.includes('New arrival time'));
     const cancelled = renderBarCancellation(nlBar, booking, route);
     assert.equal(cancelled.subject, 'WOGO reservation CANCELLED · 2026-10-10 19:00 · 2 guests');
-    assert.ok(cancelled.html.includes('Table released'));
+    assert.ok(cancelled.html.includes('Reservation released'));
   });
 });
 
@@ -270,7 +270,7 @@ describe('renderBarCancellation — EN unchanged', () => {
   test('subject + copy exactly as before 0022', () => {
     const { subject, html } = renderBarCancellation(bar, booking, route);
     assert.equal(subject, 'WOGO reservation CANCELLED · 2026-10-10 19:00 · 2 guests');
-    assert.ok(html.includes('Table released'));
+    assert.ok(html.includes('Reservation released'));
     assert.ok(html.includes('This WOGO reservation has been'));
   });
 });

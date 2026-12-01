@@ -84,7 +84,7 @@ describe('renderAbandonedBooking / renderAbandonedFollowup', () => {
 
   test('EN first nudge: correct subject, never says reserved/held', () => {
     const mail = renderAbandonedBooking(booking, route);
-    assert.match(mail.subject, /Your WOGO table in Amsterdam is still free/);
+    assert.match(mail.subject, /Your WOGO spot in Amsterdam is still free/);
     assert.doesNotMatch(mail.html, /reserved/i);
     assert.doesNotMatch(mail.html, /held for you/i);
     assert.match(mail.html, /Already booked/i);
@@ -92,7 +92,7 @@ describe('renderAbandonedBooking / renderAbandonedFollowup', () => {
 
   test('NL first nudge: correct subject, warm je/jij tone, no em-dashes', () => {
     const mail = renderAbandonedBooking({ ...booking, locale: 'nl' }, route);
-    assert.match(mail.subject, /Je WOGO tafel in Amsterdam is nog vrij/);
+    assert.match(mail.subject, /Je WOGO-plek in Amsterdam is nog vrij/);
     assert.doesNotMatch(mail.html, /—/, 'NL copy must contain no em-dashes');
     assert.doesNotMatch(mail.html, /gereserveerd/i);
   });
