@@ -78,7 +78,9 @@ const WOGO_API = "https://wogo-booking-backend.purple-glitter-720e.workers.dev";
       dow_full: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
       months: ["January", "February", "March", "April", "May", "June", "July",
         "August", "September", "October", "November", "December"],
-      legend_open: "Available", legend_soldout: "Sold out",
+      legend_open: "Available", legend_soldout: "Sold out", legend_closed: "No walk that day",
+      next_walk: "Next walk: %s", cutoff_note: "Book at least %n hours ahead.",
+      groups_link: "Booking 7 or more? Request a group walk →",
       pick_day: "Pick a date to see times",
       loading: "Loading availability…",
       day_available: "%s — available", day_soldout: "%s — sold out",
@@ -90,7 +92,7 @@ const WOGO_API = "https://wogo-booking-backend.purple-glitter-720e.workers.dev";
       seats_left: "%n seats left", one_seat_left: "1 seat left", low_seats: "Only %n spots left", low_one: "Only 1 spot left",
       only_left: "Only %n left", soldout: "Sold out",
       your_details: "Your details", party: "How many guests?",
-      guest: "guest", guests: "guests", max_reached: "Max %n per booking",
+      guest: "guest", guests: "guests", max_reached: "Max %n online.",
       name: "Full name", name_ph: "Anna de Vries",
       email: "Email", email_ph: "you@email.com",
       phone: "Mobile", phone_ph: "+31 6 12345678",
@@ -149,7 +151,9 @@ const WOGO_API = "https://wogo-booking-backend.purple-glitter-720e.workers.dev";
       dow_full: ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"],
       months: ["januari", "februari", "maart", "april", "mei", "juni", "juli",
         "augustus", "september", "oktober", "november", "december"],
-      legend_open: "Beschikbaar", legend_soldout: "Uitverkocht",
+      legend_open: "Beschikbaar", legend_soldout: "Uitverkocht", legend_closed: "Geen walk op deze dag",
+      next_walk: "Eerstvolgende walk: %s", cutoff_note: "Boek uiterlijk %n uur van tevoren.",
+      groups_link: "Met 7 of meer? Vraag een groepswalk aan →",
       pick_day: "Kies een datum voor de tijden",
       loading: "Beschikbaarheid laden…",
       day_available: "%s — beschikbaar", day_soldout: "%s — uitverkocht",
@@ -161,7 +165,7 @@ const WOGO_API = "https://wogo-booking-backend.purple-glitter-720e.workers.dev";
       seats_left: "%n plekken vrij", one_seat_left: "nog 1 plek", low_seats: "Nog maar %n plekken", low_one: "Nog maar 1 plek",
       only_left: "Nog maar %n vrij", soldout: "Uitverkocht",
       your_details: "Jouw gegevens", party: "Hoeveel gasten?",
-      guest: "gast", guests: "gasten", max_reached: "Max %n per boeking",
+      guest: "gast", guests: "gasten", max_reached: "Max %n online.",
       name: "Volledige naam", name_ph: "Anna de Vries",
       email: "E-mail", email_ph: "jij@email.com",
       phone: "Mobiel", phone_ph: "+31 6 12345678",
@@ -546,6 +550,10 @@ const WOGO_API = "https://wogo-booking-backend.purple-glitter-720e.workers.dev";
       this.status.setAttribute("aria-live", "polite");
       this.card.appendChild(this.status);
 
+      // "Next walk: Thu 3 Dec" — the first bookable day of the month on screen.
+      const nextOpen = Object.keys(this.availability).filter((d) => this.availability[d] === "open").sort()[0];
+      if (nextOpen) this.card.appendChild(el("div", "wc-nextwalk", fmt(this.t.next_walk, { "%s": this.dayLabel(nextOpen) })));
+
       // month nav
       const bar = el("div", "wc-monthbar");
       const today = startOfDay(new Date());
@@ -584,8 +592,13 @@ const WOGO_API = "https://wogo-booking-backend.purple-glitter-720e.workers.dev";
       const legend = el("div", "wc-legend");
       const lo = el("span"); lo.appendChild(el("i", "wc-lg-open")); lo.appendChild(document.createTextNode(this.t.legend_open));
       const ls = el("span"); ls.appendChild(el("i", "wc-lg-soldout")); ls.appendChild(document.createTextNode(this.t.legend_soldout));
-      legend.appendChild(lo); legend.appendChild(ls);
+      const lc = el("span"); lc.appendChild(el("i", "wc-lg-closed")); lc.appendChild(document.createTextNode(this.t.legend_closed));
+      legend.appendChild(lo); legend.appendChild(ls); legend.appendChild(lc);
       this.card.appendChild(legend);
+      /* Routes that close well ahead (Premium 24h, Delft 10h): say so, or a
+         guest only sees an empty day. */
+      const cut = Number(this.route && this.route.booking_cutoff_minutes) || 0;
+      if (cut >= 180) this.card.appendChild(el("div", "wc-cutoff", fmt(this.t.cutoff_note, { "%n": Math.round(cut / 60) })));
 
       this.slotHost = el("div"); // panels mount here
       this.card.appendChild(this.slotHost);
@@ -796,7 +809,15 @@ const WOGO_API = "https://wogo-booking-backend.purple-glitter-720e.workers.dev";
         val.setAttribute("aria-label", `${this.party} ${this.party === 1 ? t.guest : t.guests}`);
         minus.disabled = this.party <= 1;
         plus.disabled = this.party >= maxParty;
-        hint.textContent = this.party >= maxParty ? fmt(t.max_reached, { "%n": maxParty }) : "";
+        hint.textContent = "";
+        if (this.party >= maxParty) {
+          hint.appendChild(document.createTextNode(fmt(t.max_reached, { "%n": maxParty })));
+          if (maxParty >= this.route.max_party) {
+            const ga = el("a", "wc-groups-link", t.groups_link);
+            ga.href = (this.lang === "nl" ? "/nl" : "") + "/groups/";
+            hint.appendChild(document.createTextNode(" ")); hint.appendChild(ga);
+          }
+        }
         // Add-ons: a smaller party can shrink a per_person cap below an
         // already-chosen quantity — reclamp every card, then recompute the
         // combined total (ticket + extras).
@@ -884,7 +905,9 @@ const WOGO_API = "https://wogo-booking-backend.purple-glitter-720e.workers.dev";
       try { document.documentElement.classList.add("wc-form-on"); } catch (e) {}
       this.setStep(2); // details step
       syncParty();
-      this.nameInput.el.focus();
+      /* No automatic keyboard: the guest first sees guests, total and what is
+         included; the panel is scrolled into view instead. */
+      try { panel.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
 
       // Add-ons (migrations/0033): fire-and-forget, AFTER the panel is
       // already live in the DOM — the addons host is already correctly

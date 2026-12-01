@@ -166,6 +166,11 @@
 .wc-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .wc-legend .wc-lg-open { background: var(--wc-salmon-deep); }
 .wc-legend .wc-lg-soldout { background: rgba(63, 43, 33, 0.28); }
+.wc-legend .wc-lg-closed { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(63, 43, 33, 0.32); }
+.wc-cutoff { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--wc-brown-soft); }
+.wc-nextwalk { margin: 2px 0 10px; font-size: 13px; font-weight: 800; color: var(--wc-espresso); }
+.wc-step-hint { display: block; margin: 8px 0 0; }
+.wc-groups-link { color: var(--wc-espresso); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---- Step panels (slots, party+form) ------------------------------------- */
 .wc-panel { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--wc-line); }
