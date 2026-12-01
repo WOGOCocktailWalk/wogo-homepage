@@ -9,6 +9,8 @@ routes = [
   { pattern = "http://*wogococktailwalk.com/*", zone_name = "wogococktailwalk.com" },
   { pattern = "*wogococktailwalk.com/amsterdam-cocktail*", zone_name = "wogococktailwalk.com" },
   { pattern = "*wogococktailwalk.com/barcelona-cocktailwalk*", zone_name = "wogococktailwalk.com" },
+  { pattern = "*wogococktailwalk.com/summercocktailwalk*", zone_name = "wogococktailwalk.com" },
+  { pattern = "*wogococktailwalk.com/wintercocktailwalk*", zone_name = "wogococktailwalk.com" },
   { pattern = "*wogococktailwalk.com/bars", zone_name = "wogococktailwalk.com" },
   { pattern = "*wogococktailwalk.com/bars/*", zone_name = "wogococktailwalk.com" },
   { pattern = "*wogococktailwalk.com/book-online*", zone_name = "wogococktailwalk.com" },

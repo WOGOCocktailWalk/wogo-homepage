@@ -52,6 +52,9 @@ goes('/nl/gift-cards/?utm_source=meta&fbclid=abc', null);
 goes('/nl/terms/', null);
 // the four occasion pages were removed 23 Nov 2026: their addresses go to the group page
 goes('/date-night/', '/groups/');
+goes('/summercocktailwalk', '/amsterdam/');
+goes('/wintercocktailwalk', '/amsterdam/');
+goes('/nl/summercocktailwalk', '/nl/amsterdam/');
 goes('/bachelorette', '/groups/');
 goes('/birthday/?utm_source=x', '/groups/?utm_source=x');
 goes('/company-outing/', '/groups/');

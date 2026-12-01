@@ -26,6 +26,8 @@ const EXACT = {
   "/amsterdam-cocktail-week-discovery-cocktail-walk": "/amsterdam/",
   "/amsterdam-cocktail-week-luxury-cocktail-walk": "/amsterdam/",
   "/amsterdam-cocktailwalk-route1": "/amsterdam/",
+  "/summercocktailwalk": "/amsterdam/",
+  "/wintercocktailwalk": "/amsterdam/",
   "/amsterdam-cocktailwalk-route2-premium": "/amsterdam/",
   "/barcelona-cocktailwalk": "/",
   "/bars": "/for-bars/",
