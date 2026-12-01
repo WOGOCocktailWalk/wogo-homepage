@@ -548,6 +548,23 @@
     .wc .wc-btn-acc:before{animation:none;display:none}
     .wc .wc-btn,.wc .wc-btn:after{transition:none}
   }
+
+  /* Rotterdam overview route cards (1 Dec 2026): mini version of each route page */
+  .wc-rcard-hero{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;text-decoration:none}
+  .wc-rcard-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+  .wc-rcard-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,22,17,.72) 0%,rgba(32,22,17,.15) 45%,rgba(32,22,17,.55) 100%)}
+  .wc-rcard-title{position:absolute;z-index:1;top:26px;left:0;right:0;text-align:center;display:flex;flex-direction:column;gap:8px}
+  .wc-rcard-city{font:800 15px/1 var(--wc-head);letter-spacing:.42em;text-transform:uppercase;color:var(--acc-text);margin-right:-.42em}
+  .wc-rcard-big{font:400 34px/1.05 var(--wc-serif,'Playfair Display',serif);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+  .wc-rcard-badge{position:absolute;z-index:1;right:16px;bottom:16px;width:84px;height:84px;border-radius:50%;background:var(--acc-badge);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font:900 12px/1.15 var(--wc-head);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-8deg);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .wc-rcard-desc{font:400 15.5px/1.65 var(--wc-body,inherit);color:rgba(255,229,217,.88);margin:0 0 14px}
+  .wc-rcard-list{list-style:none;margin:0 0 4px;padding:0}
+  .wc-rcard-list li{font:600 14.5px/1.55 var(--wc-head);color:rgba(255,229,217,.9);padding:5px 0;border-bottom:1px solid rgba(255,229,217,.08)}
+  .wc-rcard-list li:last-child{border-bottom:0}
+  .wc-rcard-btns{margin-top:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .wc-rcard .wc-btn{margin-top:0}
+  .wc-rcard-link{font:700 13px var(--wc-head);letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:underline;text-underline-offset:5px;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
+
 </style>
 <!-- ===== /WOGO CITY PAGE v1 styles ===== -->
 </head>
@@ -638,34 +655,52 @@
   <h2 id="wcRoutesH" data-i18n="wc_routes_h2">Drie routes, <em>één stad</em></h2>
   <p class="wc-route-sub" data-i18n="wc_routes_sub">Kies de avond die bij je past. Elke route: drie bars, drie cocktails en bij elke stop een gereserveerde plek.</p>
   <div class="wc-cards wg-stagger">
-    <article class="wc-card">
-      <img src="../../rotterdam/poster-route-1-card.jpg" alt="Poster Rotterdam Route 1: twee cocktails die proosten" width="800" height="600" loading="lazy" decoding="async">
+    <article class="wc-card wc-rcard" style="--acc-text:#ff4040;--acc-g1:#ff6262;--acc-g2:#ff4040;--acc-g3:#f23d3d;--acc-ink:#201611;--acc-badge:#ff4040;--acc-glow:rgba(255,64,64,.45)">
+      <a class="wc-rcard-hero" href="route-1/" aria-label="Rotterdam Route 1">
+        <img src="../../rotterdam/route-1/raspberry-cocktail-closeup.jpg" alt="Een frambozencocktail op Rotterdam Route 1" width="800" height="1000" loading="lazy" decoding="async">
+        <span class="wc-rcard-title"><span class="wc-rcard-city" data-i18n="wc_rc1_name">Route 1</span><span class="wc-rcard-big" data-i18n="wc_rc1_tag">Lokale favorieten</span></span>
+        <span class="wc-rcard-badge" data-i18n="wc_rc1_badge">Lokale favoriet</span>
+      </a>
       <div class="wc-card-body">
-        <h3 data-i18n="wc_r1_h">Route 1</h3>
-        <p class="wc-card-row" data-i18n="wc_r1_theme">★ Lokale favorieten</p>
-        <p class="wc-card-row" data-i18n="wc_r1_day">📅 vr–za · start 17.00</p>
+        <p class="wc-rcard-desc" data-i18n="wc_rc1_desc">Begin bij een nieuwe hotspot in Witte de With en ontdek drie lokale favorieten van Rotterdam in één onvergetelijke avond.</p>
+        <ul class="wc-rcard-list"><li data-i18n="wc_rc1_li0">🍸 3 cocktails, één bij elke bar</li><li data-i18n="wc_rc1_li1">🥂 3 bars, je plekken gereserveerd</li><li data-i18n="wc_rc1_li2">📅 vr–za · start 17.00</li><li data-i18n="wc_rc1_li3">⏱️ 3–4 uur, in je eigen tempo</li></ul>
         <p class="wc-card-price"><b>€29,95</b><span data-i18n="per_person">per persoon</span></p>
-        <a class="wc-btn w-citycard-btn-secondary w-navlink" href="route-1/" data-i18n="wc_card_btn">Bekijk route</a>
+        <div class="wc-rcard-btns">
+          <a class="wc-btn wc-btn-acc w-navlink" href="route-1/book/" data-i18n="wc_rc_book">Boek nu</a>
+          <a class="wc-rcard-link w-navlink" href="route-1/" data-i18n="wc_card_btn">Bekijk route</a>
+        </div>
       </div>
     </article>
-    <article class="wc-card">
-      <img src="../../rotterdam/poster-route-2-card.jpg" alt="Poster Rotterdam Route 2: een cocktail wordt in een coupe geschonken" width="800" height="600" loading="lazy" decoding="async">
+    <article class="wc-card wc-rcard" style="--acc-text:#d26773;--acc-g1:#c94856;--acc-g2:#bd2031;--acc-g3:#9f1b29;--acc-ink:#ffffff;--acc-badge:#bd2031;--acc-glow:rgba(189,32,49,.5)">
+      <a class="wc-rcard-hero" href="route-2/" aria-label="Rotterdam Route 2">
+        <img src="../../rotterdam/route-2/bartender-floral-coupes.jpg" alt="Een bartender schenkt cocktails in coupes met bloemen op Rotterdam Route 2" width="800" height="1000" loading="lazy" decoding="async">
+        <span class="wc-rcard-title"><span class="wc-rcard-city" data-i18n="wc_rc2_name">Route 2</span><span class="wc-rcard-big" data-i18n="wc_rc2_tag">Verborgen parels</span></span>
+        <span class="wc-rcard-badge" data-i18n="wc_rc2_badge">Bestseller</span>
+      </a>
       <div class="wc-card-body">
-        <h3 data-i18n="wc_r2_h">Route 2</h3>
-        <p class="wc-card-row" data-i18n="wc_r2_theme">★ Verborgen parels · onze meest geboekte route</p>
-        <p class="wc-card-row" data-i18n="wc_r2_day">📅 vr–za · start 18.00–20.00</p>
+        <p class="wc-rcard-desc" data-i18n="wc_rc2_desc">Onze meest geboekte route: van een hotspot voor creatieve shots tot een stijlvolle bar waar klassiekers en moderne creaties samenkomen.</p>
+        <ul class="wc-rcard-list"><li data-i18n="wc_rc2_li0">🍸 3 cocktails, één bij elke bar</li><li data-i18n="wc_rc2_li1">🥂 3 verborgen parels, plekken gereserveerd</li><li data-i18n="wc_rc2_li2">📅 vr–za · start 18.00–20.00</li><li data-i18n="wc_rc2_li3">⏱️ 3–4 uur, in je eigen tempo</li></ul>
         <p class="wc-card-price"><b>€29,95</b><span data-i18n="per_person">per persoon</span></p>
-        <a class="wc-btn w-citycard-btn-secondary w-navlink" href="route-2/" data-i18n="wc_card_btn">Bekijk route</a>
+        <div class="wc-rcard-btns">
+          <a class="wc-btn wc-btn-acc w-navlink" href="route-2/book/" data-i18n="wc_rc_book">Boek nu</a>
+          <a class="wc-rcard-link w-navlink" href="route-2/" data-i18n="wc_card_btn">Bekijk route</a>
+        </div>
       </div>
     </article>
-    <article class="wc-card">
-      <img src="../../rotterdam/poster-premium-card.jpg" alt="Poster Rotterdam Premium met Bobby's Gin: twee gincocktails" width="640" height="480" loading="lazy" decoding="async">
+    <article class="wc-card wc-rcard" style="--acc-text:#df605e;--acc-g1:#d63331;--acc-g2:#cd0604;--acc-g3:#ac0503;--acc-ink:#ffffff;--acc-badge:#cd0604;--acc-glow:rgba(205,6,4,.5)">
+      <a class="wc-rcard-hero" href="route-3-premium/" aria-label="Rotterdam Premium">
+        <img src="../../rotterdam/route-3-premium/bobbys-gin-bartender.jpg" alt="Een bartender maakt een cocktail met Bobby's Gin op de Rotterdam Premium-route" width="800" height="1000" loading="lazy" decoding="async">
+        <span class="wc-rcard-title"><span class="wc-rcard-city" data-i18n="wc_rc3_name">Premium</span><span class="wc-rcard-big" data-i18n="wc_rc3_tag">High-end bars</span></span>
+        <span class="wc-rcard-badge" data-i18n="wc_rc3_badge">Bobby's Gin</span>
+      </a>
       <div class="wc-card-body">
-        <h3 data-i18n="wc_r3_h">Premium</h3>
-        <p class="wc-card-row" data-i18n="wc_r3_theme">★ Bobby's Gin · high-end bars</p>
-        <p class="wc-card-row" data-i18n="wc_r3_day">📅 di–za · start 17.00–20.30</p>
+        <p class="wc-rcard-desc" data-i18n="wc_rc3_desc">Drie high-end bars, prachtige uitzichten en bij elke stop een signature cocktail met Bobby's Gin.</p>
+        <ul class="wc-rcard-list"><li data-i18n="wc_rc3_li0">🍸 3 premium cocktails met Bobby's Gin</li><li data-i18n="wc_rc3_li1">🥂 3 high-end bars, plekken gereserveerd</li><li data-i18n="wc_rc3_li2">📅 di–za · start 17.00–20.30</li><li data-i18n="wc_rc3_li3">⏱️ 3–4 uur, in je eigen tempo</li></ul>
         <p class="wc-card-price"><b>€34,95</b><span data-i18n="per_person">per persoon</span></p>
-        <a class="wc-btn w-citycard-btn-secondary w-navlink" href="route-3-premium/" data-i18n="wc_card_btn">Bekijk route</a>
+        <div class="wc-rcard-btns">
+          <a class="wc-btn wc-btn-acc w-navlink" href="route-3-premium/book/" data-i18n="wc_rc_book">Boek nu</a>
+          <a class="wc-rcard-link w-navlink" href="route-3-premium/" data-i18n="wc_card_btn">Bekijk route</a>
+        </div>
       </div>
     </article>
   </div>
@@ -1049,6 +1084,31 @@
     wc_r3_h: "Premium",
     wc_r3_theme: "★ Bobby's Gin · high-end bars",
     wc_r3_day: "📅 di–za · start 17.00–20.30",
+    wc_rc1_name: "Route 1",
+    wc_rc1_tag: "Lokale favorieten",
+    wc_rc1_badge: "Lokale favoriet",
+    wc_rc1_desc: "Begin bij een nieuwe hotspot in Witte de With en ontdek drie lokale favorieten van Rotterdam in één onvergetelijke avond.",
+    wc_rc1_li0: "🍸 3 cocktails, één bij elke bar",
+    wc_rc1_li1: "🥂 3 bars, je plekken gereserveerd",
+    wc_rc1_li2: "📅 vr–za · start 17.00",
+    wc_rc1_li3: "⏱️ 3–4 uur, in je eigen tempo",
+    wc_rc2_name: "Route 2",
+    wc_rc2_tag: "Verborgen parels",
+    wc_rc2_badge: "Bestseller",
+    wc_rc2_desc: "Onze meest geboekte route: van een hotspot voor creatieve shots tot een stijlvolle bar waar klassiekers en moderne creaties samenkomen.",
+    wc_rc2_li0: "🍸 3 cocktails, één bij elke bar",
+    wc_rc2_li1: "🥂 3 verborgen parels, plekken gereserveerd",
+    wc_rc2_li2: "📅 vr–za · start 18.00–20.00",
+    wc_rc2_li3: "⏱️ 3–4 uur, in je eigen tempo",
+    wc_rc3_name: "Premium",
+    wc_rc3_tag: "High-end bars",
+    wc_rc3_badge: "Bobby's Gin",
+    wc_rc3_desc: "Drie high-end bars, prachtige uitzichten en bij elke stop een signature cocktail met Bobby's Gin.",
+    wc_rc3_li0: "🍸 3 premium cocktails met Bobby's Gin",
+    wc_rc3_li1: "🥂 3 high-end bars, plekken gereserveerd",
+    wc_rc3_li2: "📅 di–za · start 17.00–20.30",
+    wc_rc3_li3: "⏱️ 3–4 uur, in je eigen tempo",
+    wc_rc_book: "Boek nu",
     wc_cards_note: "Route 1 en Route 2 lopen tot 31 december ook op donderdag.",
     wc_group_h2: "Groeps<em>aanvragen</em> 🍸",
     wc_group_p1: "Teamuitje, verjaardag of vrijgezellenfeest? Elke Rotterdamse route is te boeken voor je groep.",
