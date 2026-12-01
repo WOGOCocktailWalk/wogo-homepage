@@ -16,9 +16,12 @@
 import * as db from './db.js';
 import { sendTransactional } from './brevo.js';
 import { sendWithRetry } from './email_retry.js';
-import { renderAbandonedBooking, renderAbandonedFollowup } from './emails.js';
+import { renderAbandonedBooking, renderAbandonedFollowup, renderAbandonedLastChance } from './emails.js';
 import { buildReminderUnsubscribeUrl } from './reminder_optout.js';
-import { workerBaseUrl } from './config.js';
+import { workerBaseUrl, ABANDONED_LAST_CHANCE } from './config.js';
+import { createPersonalPromotionCode } from './stripe.js';
+import { sha256Hex } from './auth.js';
+import { sqliteMinutesAgo, businessToday, addDaysToDateStr } from './logic.js';
 
 /**
  * Read-only check: is this (route, date, slot) still genuinely bookable
@@ -133,8 +136,66 @@ export async function sendAbandonedSweep(env, deps = {}) {
     if (result.sent) followupSent++; else followupSkipped++;
   }
 
+  const lastChance = await sendLastChanceSweep(env, deps);
+
   return {
     first: { candidates: firstCandidates.length, sent: firstSent, skipped: firstSkipped },
     followup: { candidates: followupCandidates.length, sent: followupSent, skipped: followupSkipped },
+    last_chance: lastChance,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Third email (1 Dec 2026): ~3 days after an unfinished checkout, a personal
+// one-time code for ABANDONED_LAST_CHANCE.percent % off, valid valid_days.
+// One per email address ever (claimLastChanceForEmail). Off unless
+// ABANDONED_LAST_CHANCE.enabled (or deps.lastChanceEnabled in tests).
+// ---------------------------------------------------------------------------
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O/1/I
+
+export function makePersonalCode(randomBytes = crypto.getRandomValues(new Uint8Array(6))) {
+  let out = '';
+  for (let i = 0; i < 6; i++) out += CODE_CHARS[randomBytes[i] % CODE_CHARS.length];
+  return `WOGO-${out}`;
+}
+
+export async function sendLastChanceSweep(env, deps = {}) {
+  const cfg = { ...ABANDONED_LAST_CHANCE, ...(deps.lastChanceConfig || {}) };
+  const enabled = deps.lastChanceEnabled !== undefined ? deps.lastChanceEnabled : cfg.enabled;
+  if (!enabled) return { enabled: false };
+  const database = deps.database || db;
+  const brevoSend = deps.sendTransactional || sendTransactional;
+  const makeCode = deps.createPromotionCode || createPersonalPromotionCode;
+  const today = deps.today || businessToday();
+
+  const rows = dedupeByEmailNewestFirst(await database.listAbandonedLastChanceCandidates(env.DB, {
+    minAgeTs: sqliteMinutesAgo(cfg.min_minutes),
+    maxAgeTs: sqliteMinutesAgo(cfg.max_minutes),
+    today,
+  }));
+  let sent = 0, skipped = 0;
+  for (const booking of rows) {
+    try {
+      if (await database.isReminderOptedOut(env.DB, booking.email)) { skipped++; continue; }
+      if (await database.hasConfirmedBookingSince(env.DB, booking.email, booking.created_at)) { skipped++; continue; }
+      const route = await database.getRoute(env.DB, booking.route_id);
+      if (!route || !route.active) { skipped++; continue; }
+      const emailHash = (await sha256Hex(String(booking.email).trim().toLowerCase())).slice(0, 40);
+      if (!(await database.claimLastChanceForEmail(env.DB, emailHash, booking.id))) { skipped++; continue; }
+      const validUntil = addDaysToDateStr(today, cfg.valid_days);
+      // Code stops at the end of validUntil (Amsterdam ~ UTC+1): 23:00 UTC.
+      const expiresAtUnix = Math.floor(Date.parse(`${validUntil}T23:00:00Z`) / 1000);
+      const promo = await makeCode(env, { couponId: cfg.coupon_id, percentOff: cfg.percent, code: makePersonalCode(), expiresAtUnix });
+      await database.recordLastChanceCode(env.DB, emailHash, promo.code, validUntil);
+      const unsubscribeUrl = await buildReminderUnsubscribeUrl(env, workerBaseUrl(env), booking.email);
+      const mail = renderAbandonedLastChance(booking, route, { code: promo.code, percent: cfg.percent, validUntil, unsubscribeUrl });
+      await sendWithRetry(env, { to: booking.email, subject: mail.subject, htmlContent: mail.html },
+        { database, sendTransactional: brevoSend, kind: 'abandoned_last_chance' });
+      sent++;
+    } catch (err) {
+      console.error('abandoned_last_chance_failed', booking.id, String(err && err.message ? err.message : err));
+      skipped++;
+    }
+  }
+  return { enabled: true, candidates: rows.length, sent, skipped };
 }

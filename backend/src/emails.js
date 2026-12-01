@@ -1993,6 +1993,82 @@ export function renderAbandonedFollowup(booking, route, opts = {}) {
   return renderAbandonedCore('followup', booking, route, opts);
 }
 
+// Third "last chance" email (1 Dec 2026): ~3 days after an unfinished
+// checkout, with a personal one-time 10% code. Copy approved by the owner.
+const LAST_CHANCE_STRINGS = {
+  nl: {
+    subject: (pct) => `Nog steeds zin in een avondje uit? Hier is ${pct}% korting 🍸`,
+    preheader: (pct) => `Je persoonlijke code voor ${pct}% korting op je walk.`,
+    chip: (r) => `${r.city} · Jouw korting`,
+    heading: (n) => `Hoi${n ? ' ' + n : ''},`,
+    intro: (city) => `Je was een paar dagen geleden bijna klaar met het boeken van de WOGO Cocktail Walk in ${city}. Misschien kwam er iets tussen, dat kan gebeuren!`,
+    offer: (pct) => `Om het je makkelijk te maken, krijg je van ons ${pct}% korting op je walk met deze persoonlijke code:`,
+    codeLabel: 'Jouw persoonlijke code',
+    valid: (d) => `De code is geldig tot en met ${d}, voor één boeking. Je vult hem in op de betaalpagina.`,
+    cta: 'Boek je walk',
+    signoff: 'Tot snel aan de bar!',
+    team: 'Het WOGO-team',
+    unsubscribe: 'Geen herinneringen zoals deze meer ontvangen?',
+    unsubscribeLink: 'Afmelden',
+    footer: 'Vragen? Beantwoord gewoon deze e-mail, we lezen ze allemaal.',
+  },
+  en: {
+    subject: (pct) => `Still fancy a night out? Here's ${pct}% off 🍸`,
+    preheader: (pct) => `Your personal code for ${pct}% off your walk.`,
+    chip: (r) => `${r.city} · Your discount`,
+    heading: (n) => `Hi${n ? ' ' + n : ''},`,
+    intro: (city) => `A few days ago you almost finished booking the WOGO Cocktail Walk in ${city}. Maybe something came up, it happens!`,
+    offer: (pct) => `To make it easy, here is ${pct}% off your walk with this personal code:`,
+    codeLabel: 'Your personal code',
+    valid: (d) => `The code is valid until ${d}, for one booking. You enter it on the payment page.`,
+    cta: 'Book your walk',
+    signoff: 'See you at the bar!',
+    team: 'The WOGO team',
+    unsubscribe: "Don't want reminders like this?",
+    unsubscribeLink: 'Unsubscribe',
+    footer: 'Questions? Just reply to this email, we read every one.',
+  },
+};
+
+/** `opts`: { code, percent, validUntil ('YYYY-MM-DD'), unsubscribeUrl, bookUrl }. */
+export function renderAbandonedLastChance(booking, route, opts = {}) {
+  const lang = loc(opts.locale || booking.locale);
+  const t = LAST_CHANCE_STRINGS[lang];
+  const pct = opts.percent || 10;
+  const firstName = booking.name ? String(booking.name).trim().split(/\s+/)[0] : '';
+  const bookUrl = opts.bookUrl || abandonedBookUrl(route, 'abandoned_lastchance');
+  const codeBox = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.blush};border:1px dashed ${C.salmonDeep};border-radius:12px;margin:0 0 14px;">
+    <tr><td style="padding:16px;text-align:center;">
+      <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${C.brown};">${escapeHtml(t.codeLabel)}</div>
+      <div style="margin-top:6px;font:800 24px/1.2 ui-monospace,Menlo,monospace;color:${C.ink};letter-spacing:.08em;">${escapeHtml(opts.code || '')}</div>
+    </td></tr>
+  </table>`;
+  const content = `
+    <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:${C.ink};">${escapeHtml(t.offer(pct))}</p>
+    ${codeBox}
+    <p style="margin:0 0 18px;font-size:14px;line-height:1.55;color:${C.muted};">${escapeHtml(t.valid(formatLongDate(opts.validUntil, lang)))}</p>
+    ${primaryButton(bookUrl, t.cta)}
+    <p style="margin:18px 0 0;font-size:15px;line-height:1.6;color:${C.ink};">${escapeHtml(t.signoff)}<br>${escapeHtml(t.team)}</p>`;
+  const footerHtml = `<p style="margin:0;font-size:12px;line-height:1.5;color:${C.muted};">${escapeHtml(t.footer)}${
+    opts.unsubscribeUrl
+      ? `<br>${escapeHtml(t.unsubscribe)} <a href="${escapeHtml(opts.unsubscribeUrl)}" style="color:${C.muted};text-decoration:underline;">${escapeHtml(t.unsubscribeLink)}</a>`
+      : ''
+  }</p>`;
+  return {
+    subject: t.subject(pct),
+    html: layout({
+      preheader: t.preheader(pct),
+      hero: { chip: t.chip(route) },
+      imageKind: 'abandoned_followup',
+      posterRoute: route,
+      heading: t.heading(firstName),
+      intro: t.intro(route.city),
+      contentHtml: content,
+      footerHtml,
+    }),
+  };
+}
+
 // ---------------------------------------------------------------------------
 // 17. Walk reminder, 2 days before (migrations/0031, src/reminders.js).
 // Reuses GUEST_STRINGS' own mapTitle/mapIntro/mapButton/mapSave copy (via

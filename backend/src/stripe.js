@@ -443,3 +443,32 @@ function timingSafeEqualHex(a, b) {
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
+
+
+/**
+ * Personal one-time discount code for the third abandoned-checkout email
+ * (1 Dec 2026): one shared percent coupon (`couponId`, created on first use)
+ * and a promotion code per guest with max_redemptions 1 and an expiry.
+ * Returns { code, id }.
+ */
+export async function createPersonalPromotionCode(env, { couponId, percentOff, code, expiresAtUnix }) {
+  const auth = { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' };
+  const existing = await fetch(`https://api.stripe.com/v1/coupons/${encodeURIComponent(couponId)}`, { headers: auth });
+  if (existing.status === 404) {
+    const cb = new URLSearchParams({ id: couponId, percent_off: String(percentOff), duration: 'once', name: `WOGO last chance ${percentOff}%` });
+    const cr = await fetch('https://api.stripe.com/v1/coupons', { method: 'POST', headers: auth, body: cb });
+    if (!cr.ok && cr.status !== 400) throw new Error(`stripe_coupon_failed: ${cr.status} ${await cr.text()}`);
+  } else if (!existing.ok) {
+    throw new Error(`stripe_coupon_lookup_failed: ${existing.status} ${await existing.text()}`);
+  }
+  const pb = new URLSearchParams();
+  pb.set('promotion[type]', 'coupon');
+  pb.set('promotion[coupon]', couponId);
+  pb.set('code', code);
+  pb.set('max_redemptions', '1');
+  pb.set('expires_at', String(expiresAtUnix));
+  const pr = await fetch('https://api.stripe.com/v1/promotion_codes', { method: 'POST', headers: auth, body: pb });
+  if (!pr.ok) throw new Error(`stripe_promotion_code_failed: ${pr.status} ${await pr.text()}`);
+  const promo = await pr.json();
+  return { code: promo.code, id: promo.id };
+}

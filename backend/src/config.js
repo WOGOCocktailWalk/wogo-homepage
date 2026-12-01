@@ -525,6 +525,19 @@ export const ABANDONED_WINDOW_MAX_MINUTES = 48 * 60;        // never consider a 
 // '' to switch the offer off again (src/emails.js then renders no block).
 export const ABANDONED_DISCOUNT_CODE = 'COMEBACK5';
 export const ABANDONED_DISCOUNT_PERCENT = 5;
+// Third "last chance" email (owner decision 1 Dec 2026): ~3 days after an
+// unfinished checkout, a PERSONAL one-time Stripe code for 10% off, valid 5
+// days. Only for guests who ticked the news box, whose chosen date has not
+// passed, who have not booked since, and who never got such a code before
+// (one per email address, ever). Off until `enabled` is set to true.
+export const ABANDONED_LAST_CHANCE = {
+  enabled: false,
+  percent: 10,
+  min_minutes: 72 * 60,          // send once the unfinished checkout is at least 3 days old
+  max_minutes: 7 * 24 * 60,      // never for a checkout older than 7 days
+  valid_days: 5,                 // the personal code stops working after this many days
+  coupon_id: 'WOGO_LASTCHANCE10', // the one Stripe coupon every personal code points at
+};
 
 // --- Walk reminder, 2 days before (migrations/0031, src/reminders.js) ------
 export const WALK_REMINDER_DAYS_BEFORE = 2;

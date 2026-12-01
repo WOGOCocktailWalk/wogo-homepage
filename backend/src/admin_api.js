@@ -55,7 +55,7 @@ import {
 import { sendReviewRequestForBooking } from './reviews.js';
 import { posterUrlFor, EMAIL_SENDER } from './config.js';
 import { upsertTransactionalTemplate } from './brevo.js';
-import { buildReferenceTemplateSet } from './emails.js';
+import { buildReferenceTemplateSet, renderAbandonedLastChance } from './emails.js';
 import {
   BLOG_CATEGORIES, BLOG_ASSET_MAX_BYTES, BLOG_ASSET_ALLOWED_TYPES, SITE_NOINDEX,
   BLOG_TITLE_MAX_LENGTH, BLOG_EXCERPT_MAX_LENGTH, BLOG_SEO_TITLE_MAX_LENGTH,
@@ -339,6 +339,7 @@ export const ROUTE_ROLES = {
   'GET /admin/api/campaigns': 'owner',
   'POST /admin/api/campaigns': 'owner',
   'POST /admin/api/campaigns/test': 'owner',
+  'POST /admin/api/abandoned/last-chance/test': 'owner',
   'POST /admin/api/campaigns/:id/cancel': 'owner',
   'POST /admin/api/campaigns/:id/send-rest': 'owner',
   'POST /admin/api/stripe/ensure-welcome-code': 'owner',
@@ -4054,4 +4055,22 @@ export async function handleSendCampaignRest(request, env, params) {
   } catch (err) {
     return errorJson('upstream_error', String(err && err.message ? err.message : err), 502);
   }
+}
+
+
+/** POST /admin/api/abandoned/last-chance/test — body { to, locale?, route_id? }:
+ * one SAMPLE third-reminder email (dummy code, not valid in Stripe) to `to`. */
+export async function handleTestLastChance(request, env) {
+  if (!requireCsrf(request)) return errorJson('forbidden', 'missing CSRF header', 403);
+  let body;
+  try { body = await request.json(); } catch { return errorJson('bad_request', 'invalid JSON', 400); }
+  const to = String((body && body.to) || '').trim();
+  if (!EMAIL_RE.test(to)) return errorJson('bad_request', 'valid "to" required', 400);
+  const route = await db.getRoute(env.DB, (body && body.route_id) || 'rotterdam-hidden-gems');
+  if (!route) return errorJson('not_found', 'route not found', 404);
+  const locale = body && body.locale === 'en' ? 'en' : 'nl';
+  const sample = { name: 'Sanne de Vries', locale, party: 2, date: '2026-12-12', slot: '19:00' };
+  const mail = renderAbandonedLastChance(sample, route, { code: 'WOGO-TEST01', percent: 10, validUntil: '2026-12-06', unsubscribeUrl: 'https://www.wogococktailwalk.com/' });
+  await sendTransactional(env, { to, subject: `[TEST] ${mail.subject}`, htmlContent: mail.html });
+  return json({ ok: true, to, locale });
 }

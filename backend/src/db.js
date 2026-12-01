@@ -3618,3 +3618,55 @@ export async function listGiftCardSalesBySaleDate(db, fromTs, toTs) {
     { from: fromTs, to: toTs }
   );
 }
+
+
+// ---------------------------------------------------------------------------
+// Third abandoned-checkout email: personal 10% code (1 Dec 2026). The "one per
+// email ever" marker lives in settings ('lastchance:<sha256 email>') so no
+// schema change is needed.
+// ---------------------------------------------------------------------------
+export async function listAbandonedLastChanceCandidates(db, { minAgeTs, maxAgeTs, today }) {
+  return all(
+    db,
+    `SELECT * FROM bookings
+       WHERE status IN ('hold','expired')
+         AND source = 'web'
+         AND email IS NOT NULL AND TRIM(email) != ''
+         AND marketing_opt_in = 1
+         AND abandoned_followup_sent_at IS NOT NULL
+         AND created_at <= :min_age
+         AND created_at >= :max_age
+         AND date >= :today
+       ORDER BY created_at DESC`,
+    { min_age: minAgeTs, max_age: maxAgeTs, today }
+  );
+}
+
+/** Any confirmed booking by this email made after `createdAt`? */
+export async function hasConfirmedBookingSince(db, email, createdAt) {
+  const row = await first(
+    db,
+    `SELECT 1 FROM bookings WHERE LOWER(email) = LOWER(:email)
+        AND status IN ('confirmed','confirmed_conflict') AND created_at > :created_at LIMIT 1`,
+    { email, created_at: createdAt }
+  );
+  return !!row;
+}
+
+/** Atomic "one code per email address, ever" claim. true = this call won. */
+export async function claimLastChanceForEmail(db, emailHash, bookingId) {
+  const r = await run(
+    db,
+    `INSERT OR IGNORE INTO settings (k, v) VALUES (:k, json_object('booking_id', :b, 'at', datetime('now')))`,
+    { k: 'lastchance:' + emailHash, b: bookingId }
+  );
+  return r.meta.changes === 1;
+}
+
+export async function recordLastChanceCode(db, emailHash, code, validUntil) {
+  await run(
+    db,
+    `UPDATE settings SET v = json_set(v, '$.code', :code, '$.valid_until', :until) WHERE k = :k`,
+    { k: 'lastchance:' + emailHash, code, until: validUntil }
+  );
+}

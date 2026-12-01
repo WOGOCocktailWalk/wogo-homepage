@@ -198,6 +198,7 @@ router.post('/admin/api/brevo/push-reference-templates', adminApi.handleBrevoPus
 router.post('/admin/api/brevo/upsert-template', adminApi.handleBrevoUpsertTemplate);
 router.get('/admin/api/campaigns', adminApi.handleListCampaigns);
 router.post('/admin/api/campaigns/test', adminApi.handleTestCampaign);
+router.post('/admin/api/abandoned/last-chance/test', adminApi.handleTestLastChance);
 router.post('/admin/api/campaigns', adminApi.handleCreateCampaign);
 router.post('/admin/api/campaigns/:id/cancel', adminApi.handleCancelCampaign);
 router.post('/admin/api/campaigns/:id/send-rest', adminApi.handleSendCampaignRest);
