@@ -41,8 +41,8 @@
 <!-- Hero image preloads, scoped per device: mobile gets the static poster (matches the
      hero <img> src exactly), desktop gets the video's poster frame so it paints while
      the video streams in. Breakpoint 720/721 matches the mobile CSS block + JS swap. -->
-<link rel="preload" as="image" fetchpriority="high" media="(max-width: 720px)" href="../hero-poster-1600.webp">
-<link rel="preload" as="image" fetchpriority="high" media="(min-width: 721px)" href="../hero-poster.webp">
+<link rel="preload" as="image" fetchpriority="high" media="(max-width: 720px)" href="../hero2-poster-m.webp">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width: 721px)" href="../hero2-poster.webp">
 <style>
   /* Accessibility: skip-to-content link (shared, keep IDENTICAL across pages) */
   .w-skip{position:fixed;top:8px;left:-9999px;z-index:100000;background:#3f2b21;color:#fffaf6;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28);}
@@ -661,8 +661,8 @@
   <!-- Mobile (85%+ of traffic) gets an instant static poster whose src EXACTLY matches
        the mobile preload in <head>, so the hero paints immediately (big LCP win). Desktop
        swaps in the autoplay video via the template + the small script just below. -->
-  <img class="w-hero-video" id="heroPoster" src="../hero-poster-1600.webp" alt="" fetchpriority="high" decoding="async">
-  <template id="heroVideoTpl"><video class="w-hero-video" autoplay muted loop playsinline preload="metadata" poster="../hero-poster.webp"><source src="../hero.mp4" type="video/mp4"><source src="../hero.webm" type="video/webm"></video></template>
+  <img class="w-hero-video" id="heroPoster" src="../hero2-poster-m.webp" alt="" fetchpriority="high" decoding="async">
+  <template id="heroVideoTpl"><video class="w-hero-video" autoplay muted loop playsinline preload="metadata" poster="../hero2-poster.webp"><source src="../hero2.mp4" type="video/mp4"></video></template>
   <div class="w-hero-overlay"></div>
   <div class="w-hero-content wg-hero-anim">
     <div class="w-hero-cities">Rotterdam · Delft · Groningen · Amsterdam · Utrecht</div>
@@ -701,7 +701,7 @@
           v.preload = 'auto';
           v.style.opacity = '0';
           v.style.transition = 'opacity .4s';
-          v.src = '../hero-mobile.mp4';
+          v.src = '../hero2-mobile.mp4';
           v.addEventListener('playing', function () {
             v.style.opacity = '1';
             if (poster && poster.parentNode) setTimeout(function () { if (poster.parentNode) poster.parentNode.removeChild(poster); }, 450);
