@@ -529,9 +529,9 @@ export const ABANDONED_DISCOUNT_PERCENT = 5;
 // unfinished checkout, a PERSONAL one-time Stripe code for 10% off, valid 5
 // days. Only for guests who ticked the news box, whose chosen date has not
 // passed, who have not booked since, and who never got such a code before
-// (one per email address, ever). Off until `enabled` is set to true.
+// (one per email address, ever). Set `enabled` to false to switch it off.
 export const ABANDONED_LAST_CHANCE = {
-  enabled: false,
+  enabled: true,   // switched on 3 Dec 2026 (owner: keep the 5% at 24h, add this 10% at 3 days)
   percent: 10,
   min_minutes: 72 * 60,          // send once the unfinished checkout is at least 3 days old
   max_minutes: 7 * 24 * 60,      // never for a checkout older than 7 days
