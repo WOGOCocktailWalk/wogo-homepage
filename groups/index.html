@@ -252,7 +252,8 @@
 .w-checks legend { padding: 0; margin-bottom: 6px; width: 100%; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--wogo-brown); }
 .w-check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--wogo-ink); cursor: pointer; }
 .w-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--wogo-salmon-deep, #e8804f); flex: none; }
-.w-checks-hint { width: 100%; margin: 2px 0 0; font-size: 13.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--wogo-brown); opacity: .85; }
+/* three classes on purpose: must beat ".w-section.brown p" (cream text), the form card is cream */
+.w-form .w-checks .w-checks-hint { width: 100%; margin: 2px 0 0; font-size: 13.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--wogo-brown); }
   .w-field input, .w-field select, .w-field textarea { font: inherit; font-size: 16px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--wogo-ink); background: var(--wogo-cream); border: 1.5px solid rgba(63,43,33,0.20); border-radius: 10px; padding: 12px 14px; min-height: 48px; }
   .w-field input:focus, .w-field select:focus, .w-field textarea:focus { outline: none; border-color: var(--wogo-salmon); box-shadow: 0 0 0 3px rgba(242,144,92,0.18); }
   .w-field textarea { min-height: 88px; resize: vertical; }
