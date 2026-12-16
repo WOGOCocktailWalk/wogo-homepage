@@ -695,8 +695,8 @@
 <section class="w-bookhead">
   <div class="w-bookhead-inner w-pad">
     <nav class="w-crumbs" aria-label="Breadcrumb"><a href="../../" data-i18n="crumb_home">Home</a><span class="w-crumb-sep" aria-hidden="true">›</span><a href="../" data-i18n="crumb_city">Utrecht</a><span class="w-crumb-sep" aria-hidden="true">›</span><span aria-current="page" data-i18n="crumb_book">Booking</span></nav>
-    <h1 data-i18n="bh_h1">The <span class="w-book-city">Utrecht</span> walk is fully booked</h1>
-    <p class="w-book-reassure" data-i18n="bh_reassure">Every slot is taken right now. New dates are opening soon.</p>
+    <h1 data-i18n="bh_h1">Book your <span class="w-book-city">Utrecht</span> walk</h1>
+    <p class="w-book-reassure" data-i18n="bh_reassure">Pick your date and time below. Every bar holds a spot for you, at a table or at the bar, so you just show up.</p>
   </div>
 </section>
 
@@ -709,34 +709,8 @@
 <section class="w-calsec" id="wogo-book">
   <div class="w-pad">
     <link rel="stylesheet" href="../../backend/widget/wogo-calendar.css?v=5a713998">
-    <div class="w-paused" role="status">
-      <h2 class="w-paused-h" data-i18n="paused_h">Fully booked</h2>
-      <p class="w-paused-p" data-i18n="paused_p">New dates are opening soon. Tell us when you would like to come and you will hear first when they do.</p>
-      <!-- Waitlist form: posts to POST /api/contact (kind 'contact', city Utrecht).
-           info@ gets the lead (reply-to = the guest), the guest gets the standard
-           "we got your message" mail, and it shows under enquiries in the dashboard. -->
-      <form class="w-wl" id="wWaitlist" novalidate>
-        <div class="w-wl-row">
-          <label class="w-wl-f"><span data-i18n="wl_name">Your name</span><input type="text" name="name" autocomplete="name" required maxlength="120"></label>
-          <label class="w-wl-f"><span data-i18n="wl_email">Email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
-        </div>
-        <div class="w-wl-row w-wl-row3">
-          <label class="w-wl-f"><span data-i18n="wl_date">Preferred date</span><input type="date" name="date" required></label>
-          <label class="w-wl-f"><span data-i18n="wl_time">Preferred time</span>
-            <select name="time" required>
-              <option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00" selected>19:00</option><option value="20:00">20:00</option><option value="21:00">21:00</option>
-              <option value="flexible" data-i18n="wl_flex">Flexible</option>
-            </select></label>
-          <label class="w-wl-f"><span data-i18n="wl_guests">Guests</span>
-            <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-        </div>
-        <input type="text" name="website" class="w-wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="w-paused-cta" data-i18n="paused_cta">Join the waitlist</button>
-        <p class="w-wl-status" id="wWaitlistStatus" role="status" hidden></p>
-        <p class="w-wl-note" data-i18n="wl_note">No payment now. We email you as soon as dates open.</p>
-      </form>
-      <p class="w-paused-alt" data-i18n="paused_alt">Can't wait? <a href="../../#cities">Rotterdam, Amsterdam, Delft and Groningen</a> have dates open now.</p>
-    </div>
+    <div class="wogo-calendar" data-route="utrecht" data-hide-title="1" data-currency="EUR" data-price-cents="2995" data-max-party="6" data-name="Utrecht City Centre" data-city="Utrecht"></div>
+    <script src="../../backend/widget/wogo-calendar.js?v=5a713998" defer></script>
     <div class="w-book-trust">
       <p class="w-book-trustline" data-i18n="bt_trust">★ 4.4 on Google · 100,000+ guests · Secure payment · 18+</p>
       <details class="w-book-faq">
@@ -1139,8 +1113,8 @@
     "crumb_book": "Boeken",
     "crumb_city": "Utrecht",
     "bh_eyebrow": "Utrecht",
-    "bh_h1": "De <span class=\"w-book-city\">Utrecht</span>-walk is volgeboekt",
-    "bh_reassure": "Alle plekken zijn nu bezet. Binnenkort komen er nieuwe data bij.",
+    "bh_h1": "Boek je <span class=\"w-book-city\">Utrecht</span> walk",
+    "bh_reassure": "Kies hieronder je datum en tijd. Elke bar houdt een plek voor je vrij, aan tafel of aan de bar, jij hoeft alleen op te dagen.",
     "paused_h": "Volgeboekt",
     "paused_p": "Binnenkort komen er nieuwe data bij. Laat weten wanneer je wilt komen en je hoort het als eerste.",
     "paused_cta": "Zet me op de wachtlijst",
