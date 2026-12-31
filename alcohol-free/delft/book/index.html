@@ -1035,7 +1035,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0);});win
           if (!a) return;
           var raw = a.getAttribute('href') || '';
           if (!raw || raw.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
-          var u = new URL(a.href, window.location.href);
+          var u = new URL(a.href, document.baseURI);
           if (u.origin !== window.location.origin || /\.(pdf|jpg|png|webp|mp4)$/i.test(u.pathname)) return;
           if (u.pathname === window.location.pathname && u.hash) return;
           var changed = false;
@@ -1179,7 +1179,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0);});win
         url = url.replace('wogococktailwalk.com/', 'wogococktailwalk.com/' + lang + '/');
       }
       if (window.__wogoCarry) {
-        try { var u = new URL(url, window.location.href); Object.keys(window.__wogoCarry).forEach(function (k) { u.searchParams.set(k, window.__wogoCarry[k]); }); url = u.toString(); } catch (e) {}
+        try { var u = new URL(url, document.baseURI); Object.keys(window.__wogoCarry).forEach(function (k) { u.searchParams.set(k, window.__wogoCarry[k]); }); url = u.toString(); } catch (e) {}
       }
       a.href = url;
     });
@@ -2186,7 +2186,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0);});win
         }
         /* Go to the twin page, keeping the campaign tags and the place on the page. */
         try {
-          var u = new URL(o.href, window.location.href);
+          var u = new URL(o.href, document.baseURI);
           new URLSearchParams(window.location.search).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
           if (window.location.hash && !u.hash) u.hash = window.location.hash;
           o.href = u.toString();
@@ -2206,7 +2206,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0);});win
      chosen earlier). From there, every link to a page that exists in Dutch
      goes to the Dutch address, so the visitor continues on real Dutch pages. */
   if (HERE === "en") {
-    var root = new URL(TO_ROOT, window.location.href).pathname;
+    var root = new URL(TO_ROOT, document.baseURI).pathname;
     document.addEventListener("click", function (ev) {
       try {
         if (shown() !== "nl" || ev.defaultPrevented) return;
@@ -2214,7 +2214,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0);});win
         if (!a || a.classList.contains("w-lang-opt") || a.hasAttribute("download")) return;
         var raw = a.getAttribute("href") || "";
         if (!raw || raw.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
-        var u = new URL(a.href, window.location.href);
+        var u = new URL(a.href, document.baseURI);
         if (u.origin !== window.location.origin || u.pathname === window.location.pathname) return;
         if (u.pathname.indexOf(root) !== 0) return;
         var rel = u.pathname.slice(root.length).replace(/index\.html$/, "");
