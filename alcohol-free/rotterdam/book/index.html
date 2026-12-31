@@ -1282,7 +1282,7 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0);});win
   }
   document.querySelectorAll('a.w-scroll').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      var t = document.querySelector(a.getAttribute('href'));
+      var t = document.querySelector('#' + a.getAttribute('href').split('#').pop());
       if (!t) return;
       e.preventDefault();
       if (EMBEDDED) {
